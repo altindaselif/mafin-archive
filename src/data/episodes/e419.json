@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Debido a las graves consecuencias de la explosión, la junta directiva de la fábrica ve la incorporación de un socio que aporte capital como la única solución para salvar la situación.",
+    "es": "Ante las graves consecuencias de la explosión, la junta directiva de la fábrica considera que la única solución para salir adelante es incorporar a un nuevo socio que aporte capital.",
     "en": "Due to the severe consequences of the explosion, the factory board sees the inclusion of a partner to increase capital as the only solution to save the situation."
   },
+  "noMafin": false,
   "airDate": "2025-10-21"
 }
