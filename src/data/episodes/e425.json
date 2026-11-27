@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Damián, sabiendo que la mayoría de las acciones pasaría a la empresa italiana si la venta sale adelante, espera que todos los accionistas voten en contra, ya que no quiere perder el control de la empresa.",
+    "es": "Damián sabe que, si la venta sale adelante, la empresa italiana se quedará con la mayoría de las acciones. Como no quiere perder el control de la fábrica, espera que todos los accionistas voten en contra.",
     "en": "Damián hopes that all shareholders will vote against the sale, knowing that the majority of shares would go to the Italian company if it goes through, as he does not want to lose control of the business."
   },
+  "noMafin": false,
   "airDate": "2025-10-29"
 }
