@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta, Pelayo y Damián se enteran de que ha habido una explosión en la fábrica y de que Andrés y Gabriel estaban dentro en el momento del estallido.",
+    "es": "Marta, Pelayo y Damián se enteran de que ha habido una explosión en la fábrica y de que Andrés y Gabriel estaban dentro cuando ocurrió.",
     "en": "Marta, Pelayo, and Damián learn that there has been an explosion at the factory and that Andrés and Gabriel were inside during the blast."
   },
+  "noMafin": false,
   "airDate": "2025-10-17"
 }
