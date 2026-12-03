@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Pelayo le informa a Marta de que ha resuelto el problema de Eladio. Carmen le dice a Marta que Cloe ha cambiado las normas de venta. Entonces Marta y Cloe discuten por esas nuevas normas.",
+    "es": "Pelayo le cuenta a Marta que ha resuelto el problema de Eladio. Más tarde, Carmen le dice que Cloe ha cambiado las normas de venta, lo que provoca una discusión entre Marta y Cloe.",
     "en": "Pelayo informs Marta that he has solved the Eladio issue. Carmen tells Marta that Cloe has changed the sales rules. Marta and Cloe then argue over these new rules."
   },
+  "noMafin": false,
   "airDate": "2025-11-10"
 }
