@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Mientras Marta habla con su primo sobre Cloe, Cloe lo oye y responde. Anuncia que el nombre de la marca cambiará y que no se celebrará el aniversario de ciertos perfumes exclusivos de de la Reina. Marta y su primo protestan, pero nada cambia.",
+    "es": "Mientras Marta habla con su primo sobre Cloe, esta escucha la conversación e interviene. Anuncia que cambiará el nombre de la marca y que no se celebrará el aniversario de algunos perfumes exclusivos de De la Reina. Marta y su primo protestan, pero Cloe no cambia de opinión..",
     "en": "While Marta is talking to her cousin about Cloe, Cloe overhears and responds. She announces that the brand name will change and that there will be no anniversary celebration for certain de la Reina exclusive perfumes. Marta and her cousin object, but nothing changes."
   },
+  "noMafin": false,
   "airDate": "2025-11-11"
 }
