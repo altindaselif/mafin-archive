@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Gabriel les comunica a Digna, Marta y Luis unas medidas que no les van a gustar, lo que lleva a Luis a dimitir.",
+    "es": "Gabriel les anuncia a Digna, Marta y Luis una serie de medidas que no les gustan, lo que lleva a Luis a dimitir.",
     "en": "Gabriel informs Digna, Marta, and Luis of some measures that displease them, prompting Luis to resign."
   },
+  "noMafin": false,
   "airDate": "2026-02-11"
 }
