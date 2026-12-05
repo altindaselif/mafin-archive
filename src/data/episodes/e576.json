@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Andrés y Tasio piensan en una alternativa para salvar la fábrica; ofrecer a Brossard sus acciones a cambio de comprar las instalaciones de la perfumera para iniciar con una nueva fábrica libre de ataduras.",
+    "es": "Andrés y Tasio buscan una alternativa para salvar la fábrica: ofrecerle a Brossard sus acciones a cambio de las instalaciones de la perfumería, donde podrían poner en marcha una nueva fábrica sin las ataduras actuales.",
     "en": "Andrés and Tasio think of an alternative to save the factory: offering Brossard their shares in exchange for buying the perfumery's premises, in order to start a new factory free of any ties."
   },
+  "noMafin": false,
   "airDate": "2026-06-05"
 }
