@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Tras un encuentro incómodo con Don Agustín, Cloe se da cuenta de que las críticas de Marta sobre los uniformes tenían razón y le pide disculpas.",
+    "es": "Tras un encuentro incómodo con Don Agustín, Cloe reconoce que Marta tenía razón al criticar los uniformes y le pide disculpas.",
     "en": "Following an uncomfortable encounter with Don Agustín, Cloe realizes that Marta's criticism regarding the uniforms was right and apologizes to her."
   },
+  "noMafin": false,
   "airDate": "2025-11-21"
 }
