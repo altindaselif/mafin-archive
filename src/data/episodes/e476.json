@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta intenta disculparse con Cloe por lo del diario, pero Cloe se niega a hablar. Marta le confía a Andrés que ella y Cloe se han acercado y que la mencionó en el diario.",
+    "es": "Marta intenta disculparse con Cloe por lo del diario, pero ella se niega a hablar al respecto. Más tarde, le confiesa a Andrés que Cloe y ella se han acercado y que había escrito sobre ella en su diario.",
     "en": "Marta tries to apologize to Cloe regarding the diary, but Cloe refuses to talk. Marta confides in Andrés that she and Cloe got close and that she mentioned her in the diary."
   },
+  "noMafin": false,
   "airDate": "2026-01-14"
 }
