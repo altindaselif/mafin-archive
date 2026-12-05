@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta y Cloe hablan sobre el perfume. A medida que empiezan a confiar la una en la otra, comparten sus secretos. Cloe le da las gracias a Marta por no juzgar su bisexualidad. Marta le habla a Cloe de su relación con Fina, sin mencionar su género.",
+    "es": "Marta y Cloe hablan sobre el perfume y, a medida que van ganando confianza, empiezan a compartir sus secretos. Cloe le agradece que no la juzgue por su bisexualidad y Marta le habla de su relación con Fina, pero sin revelar que se trata de una mujer.",
     "en": "Marta and Cloe talk about the perfume. As they start trusting each other, they share their secrets. Cloe thanks Marta for not judging her bisexuality. Marta opens up to Cloe about her affair with Fina, without mentioning her gender."
   },
+  "noMafin": false,
   "airDate": "2025-12-11"
 }
