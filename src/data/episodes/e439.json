@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Andrés no se fía de Gabriel, y Marta intenta convencerlo de que confíe en él.",
+    "es": "Andrés no se fía de Gabriel y Marta intenta convencerlo de que confíe en él.",
     "en": "Andrés doesn't trust Gabriel, and Marta tries to convince him to trust him."
   },
+  "noMafin": false,
   "airDate": "2025-11-18"
 }
