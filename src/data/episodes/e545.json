@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta va al despacho y se encuentra con Cloe con quien platica sobre su estado ánimo y a quien le confiesa sus sospechas sobre el tema de Fina y la conexión entre las últimas palabras de Pelayo y las fotos del periódico. Cloe a pesar de su incomodidad, la anima a seguir buscándola ya que confía en que eso le devolverá la ilusión a Marta.",
+    "es": "Marta va al despacho y se encuentra con Cloe. Hablan sobre cómo se siente y le confiesa sus sospechas sobre Fina y la posible conexión entre las últimas palabras de Pelayo y las fotos del periódico. A pesar de su incomodidad, Cloe la anima a seguir buscando a Fina, pues cree que encontrarla podría devolverle la ilusión.",
     "en": "Marta goes to the office and runs into Cloe, with whom she talks about her state of mind and to whom she confesses her suspicions about Fina and the connection between Pelayo's last words and the photos in the newspaper. Cloe, despite her discomfort, encourages her to keep looking for her, trusting that it will bring Marta's spark back."
   },
+  "noMafin": false,
   "airDate": "2026-04-22"
 }
