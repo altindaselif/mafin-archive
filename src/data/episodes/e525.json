@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta y Digna hablan sobre la entrevista de Flor Divina y sobre otros asuntos del trabajo. Marta le pregunta a Cloe cómo comunicar a Francia el éxito de la entrevista sin que Gabriel se entere, pero Cloe la corta y le dice que no puede ayudarla. Aun así, incapaz de contenerse, justo cuando se marcha le da a Marta el nombre de un contacto en Francia.",
+    "es": "Marta y Digna hablan sobre la entrevista de Flor Divina y otros asuntos de trabajo. Más tarde, Marta le pregunta a Cloe cómo informar a Francia del éxito de la entrevista sin que Gabriel se entere, pero ella la corta y le dice que no puede ayudarla. Aun así, justo cuando está a punto de marcharse, no puede evitar darle el nombre de un contacto en Francia.",
     "en": "Marta and Digna talk about the Flor Divina interview and other work issues. Marta asks Cloe for a way to report the success of the interview to France without Gabriel finding out, but Cloe snaps at her and refuses to help. Unable to resist, however, she gives Marta the name of a contact in France just as she is leaving."
   },
+  "noMafin": false,
   "airDate": "2026-03-24"
 }
