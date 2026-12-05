@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Cárdenas le revela a Marta que se enteró por Eladio de todos los secretos sobre su matrimonio con Pelayo, y amenaza con revelarlo todo si Pelayo no dimite. También revela que, en su día, Pelayo sacó a la luz un gran escándalo para hundirlo.",
+    "es": "Cárdenas le cuenta a Marta que Eladio le ha revelado todos los secretos de su matrimonio con Pelayo y amenaza con hacerlos públicos si este no dimite. También le revela que, tiempo atrás, Pelayo sacó a la luz un gran escándalo para hundirlo.",
     "en": "Cárdenas reveals to Marta that he learned all the secrets regarding her and Pelayo's marriage from Eladio, and threatens to reveal everything unless Pelayo resigns. He also reveals that Pelayo once exposed a major scandal to ruin his career."
   },
+  "noMafin": false,
   "airDate": "2025-12-19"
 }
