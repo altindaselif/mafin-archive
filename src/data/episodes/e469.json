@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Cloe le pregunta a Marta si está pensando en irse a México con Pelayo. Para mantener las distancias, Marta le dice que no es asunto suyo. Cloe le responde que sí que es asunto suyo, y mucho.",
+    "es": "Cloe le pregunta a Marta si está pensando en irse a México con Pelayo, pero ella, intentando mantener las distancias, le responde que no es asunto suyo. Cloe insiste en que sí lo es, y mucho.",
     "en": "Cloe asks Marta if she is considering going to Mexico with Pelayo. To keep her distance, Marta says it is none of her business. Cloe replies that it is very much her business."
   },
+  "noMafin": false,
   "airDate": "2026-01-02"
 }
