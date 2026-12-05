@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Cloe y Marta hablan en el despacho sobre la dirección. Cloe le comenta a Marta que la había propuesto a ella para el puesto de directora, pero que eligieron a Gabriel.",
+    "es": "Cloe y Marta hablan en el despacho sobre la dirección de la fábrica. Cloe le cuenta que la había propuesto para el puesto de directora, pero que finalmente eligieron a Gabriel.",
     "en": "Cloe and Marta talk about the directorship in the office. Cloe mentions that she recommended Marta for the position, but Gabriel was chosen instead."
   },
+  "noMafin": false,
   "airDate": "2025-11-13"
 }
