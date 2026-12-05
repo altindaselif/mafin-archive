@@ -9,8 +9,9 @@
     "iconic"
   ],
   "description": {
-    "es": "Mientras quema páginas de su diario en el jardín de la casa grande, Marta se acuerda de Fina. Después de que Marta se marche, María encuentra entre las cenizas una frase preciosa del diario de Marta.",
+    "es": "Mientras quema algunas páginas de su diario en el jardín de la Casa Grande, Marta recuerda a Fina. Cuando se marcha, María encuentra entre las cenizas una preciosa frase que Marta había escrito en su diario.",
     "en": "While burning pages from her diary in the garden of the big house, Marta remembers Fina. After Marta leaves, María finds a beautiful sentence from Marta's diary among the ashes."
   },
+  "noMafin": false,
   "airDate": "2026-01-07"
 }
