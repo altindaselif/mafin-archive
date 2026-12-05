@@ -10,8 +10,9 @@
     "kiss"
   ],
   "description": {
-    "es": "Marta y Fina se marchan de Mafinca y se mudan a la casa grande. Fina le comparte a Marta una anécdota de su infancia. Fina llama a Argentina en busca de Bianca, pero no la localiza.",
+    "es": "Marta y Fina dejan la Mafinca y se mudan a la Casa Grande. Fina le cuenta a Marta una anécdota de su infancia. Más tarde, llama a Argentina para intentar contactar con Bianca, pero no consigue localizarla.",
     "en": "Marta and Fina leave Mafinca and move into the big house. Fina shares a childhood anecdote with Marta. Fina calls Argentina looking for Bianca, but cannot reach her."
   },
+  "noMafin": false,
   "airDate": "2026-05-22"
 }
