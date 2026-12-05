@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta le confía a Andrés lo ocurrido con Cloe. Le dice que no puede dejar de pensar en Fina y que no consigue olvidarla, y añade que Cloe se dio cuenta de ello y, con razón, puso fin a su relación.",
+    "es": "Marta le cuenta a Andrés lo ocurrido con Cloe. Le confiesa que no puede dejar de pensar en Fina ni consigue olvidarla, y que Cloe se dio cuenta de ello y, con razón, decidió poner fin a su relación.",
     "en": "Marta confides in Andrés about the issue with Cloe. She says she can't stop thinking about Fina and can't forget her, adding that Cloe realized this and rightfully ended their relationship."
   },
+  "noMafin": false,
   "airDate": "2026-03-17"
 }
