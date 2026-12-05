@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta planea llevarse a Cloe a Madrid como sorpresa de cumpleaños. Sin embargo, Cloe le dice que ya ha quedado con Valentina, lo que decepciona a Marta. Cloe le propone invitar también a Valentina, pero a Marta le preocupa que pueda descubrir lo de su relación.",
+    "es": "Marta quiere sorprender a Cloe con un viaje a Madrid por su cumpleaños, pero se decepciona cuando esta le dice que ya tiene planes con Valentina. Cloe propone que las tres vayan juntas, aunque a Marta le preocupa que Valentina descubra que tienen una relación.",
     "en": "Marta plans to take Cloe to Madrid as a birthday surprise. However, Cloe says she already has plans with Valentina, which disappoints Marta. Cloe suggests inviting Valentina along, but Marta worries she might figure out their relationship."
   },
+  "noMafin": false,
   "airDate": "2026-02-12"
 }
