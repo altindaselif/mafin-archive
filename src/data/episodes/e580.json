@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Fina visita a Marta en el despacho antes de hacer unas fotografías en su nuevo trabajo. Fina menciona que después del encargo irá a visitar pisos, pero Marta le expresa que para ella sigue siendo una mala idea que siga buscando piso en el centro de Toledo en donde pueden estar más expuestas y verse menos.",
+    "es": "Fina visita a Marta en el despacho antes de ir a hacer unas fotografías para su nuevo trabajo. Le cuenta que después del encargo irá a ver pisos, pero Marta insiste en que no le parece buena idea que busque uno en el centro de Toledo, donde estarían más expuestas y podrían verse menos.",
     "en": "Fina visits Marta at the office before doing a photo shoot for her new job. Fina mentions that after the assignment she will go to look at apartments, but Marta tells her that she still thinks it's a bad idea for her to keep looking for a place in the center of Toledo, where they could be more exposed and see each other less."
   },
+  "noMafin": false,
   "airDate": "2026-06-11"
 }
