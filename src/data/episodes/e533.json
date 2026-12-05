@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Pelayo habla con Darío por teléfono sobre el asunto de Marta y Fina. Nos enteramos de que Darío lo sabe todo. Darío le insiste a Pelayo en que se lo confiese todo a Marta, pero Pelayo responde que ya es demasiado tarde. Marta, Andrés y Pelayo hablan sobre el trabajo durante el desayuno.",
+    "es": "Pelayo habla por teléfono con Darío sobre lo ocurrido con Marta y Fina, y descubrimos que Darío lo sabe todo. Este insiste en que debería contarle la verdad a Marta, pero Pelayo cree que ya es demasiado tarde. Más tarde, Marta, Andrés y Pelayo hablan sobre asuntos de trabajo durante el desayuno.",
     "en": "Pelayo talks about Marta and Fina with Darío over the phone. We learn that Darío knows everything. Darío urges Pelayo to confess everything to Marta, but Pelayo replies that it is too late. Marta, Andrés, and Pelayo talk about work over breakfast."
   },
+  "noMafin": false,
   "airDate": "2026-04-06"
 }
