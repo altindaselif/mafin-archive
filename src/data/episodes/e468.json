@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Pelayo decide dimitir y marcharse a México, y le pide a Marta que lo acompañe. Darío regresa y le pregunta a Marta qué está pasando. Marta le explica que ya tienen bastantes problemas y que no quieren lidiar con él ahora mismo.",
+    "es": "Pelayo decide dimitir y marcharse a México, y le pide a Marta que lo acompañe. Darío regresa y le pregunta qué está pasando, pero ella le responde que ya tienen bastantes problemas y que no quieren tener que lidiar también con él.",
     "en": "Pelayo decides to resign and move to Mexico, asking Marta to join him. Darío returns and asks Marta what is going on. Marta explains that they already have a lot of issues and don't want to deal with him right now."
   },
+  "noMafin": false,
   "airDate": "2025-12-31"
 }
