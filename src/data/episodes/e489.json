@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta y Cloe se encuentran por casualidad en el despacho. Cloe le comenta que ha hablado con Digna y le pide disculpas a Marta. Marta invita a Cloe a pasar la noche juntas. Damián rechaza la ayuda de sus hijos para su nuevo proyecto.",
+    "es": "Marta y Cloe se encuentran por casualidad en el despacho. Cloe le cuenta que ha hablado con Digna y le pide disculpas. Marta la invita a pasar la noche juntas. Por otro lado, Damián rechaza la ayuda de sus hijos para su nuevo proyecto.",
     "en": "Marta and Cloe bump into each other in the office. Cloe mentions she talked to Digna and apologizes to Marta. Marta invites Cloe to spend the night together. Damián refuses his children's help for his new project."
   },
+  "noMafin": false,
   "airDate": "2026-02-02"
 }
