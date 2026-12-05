@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Álvaro acosa a Valentina en la tienda, lo que le provoca un ataque de pánico. Marta la encuentra, la ayuda y se entera de lo ocurrido. Después llega Cloe y le da su apoyo a Valentina. Marta, Andrés y Cloe llaman a Álvaro al despacho y le cantan las cuarenta.",
+    "es": "Álvaro acosa a Valentina en la tienda y le provoca un ataque de pánico. Marta la encuentra, la ayuda y se entera de lo ocurrido. Después llega Cloe y también le da su apoyo. Más tarde, Marta, Andrés y Cloe hacen venir a Álvaro al despacho y le cantan las cuarenta.",
     "en": "Álvaro harasses Valentina in the store, causing her to have a panic attack. Marta finds her, helps her, and finds out what happened. Cloe then arrives and supports Valentina. Marta, Andrés, and Cloe call Álvaro into the office and put him in his place."
   },
+  "noMafin": false,
   "airDate": "2026-03-27"
 }
