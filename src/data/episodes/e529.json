@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Pelayo llama a Marta y le dice que volverá pronto a Toledo. Marta le enseña a Cloe el diseño de la caja de Flor Divina. A Cloe le gusta el diseño, pero dice que el nombre debería ser Brossard de la Reina. Marta replica que el perfume pertenecía a su empresa, así que debería ser Perfumerías de la Reina, y no se ponen de acuerdo.",
+    "es": "Pelayo llama a Marta y le cuenta que pronto volverá a Toledo. Más tarde, Marta le enseña a Cloe el diseño de la caja de Flor Divina. A Cloe le gusta, pero cree que debería llevar el nombre \"Brossard de la Reina\". Marta insiste en que el perfume pertenece a su empresa y que, por tanto, debería aparecer como Perfumerías de la Reina. Ambas discuten y no consiguen ponerse de acuerdo.",
     "en": "Pelayo calls Marta and tells her he will return to Toledo soon. Marta shows Cloe the box design for Flor Divina. Cloe likes the design but says the name should be Brossard de la Reina. Marta argues that the perfume belonged to their company, so it should be Perfumerías de la Reina, and they disagree."
   },
+  "noMafin": false,
   "airDate": "2026-03-30"
 }
