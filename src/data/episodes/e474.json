@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta comprende que María le ha robado el diario. Gabriel amenaza a Damián diciéndole que compartirá el diario de su hija con todo el mundo si no le vende sus acciones.",
+    "es": "Marta se da cuenta de que María le ha robado el diario. Por su parte, Gabriel amenaza a Damián con hacer público su contenido si no le vende sus acciones por un precio irrisorio.",
     "en": "Marta realizes María stole her diary. Gabriel threatens Damián, saying he will share his daughter's diary with everyone unless Damián sells his shares to him."
   },
+  "noMafin": false,
   "airDate": "2026-01-12"
 }
