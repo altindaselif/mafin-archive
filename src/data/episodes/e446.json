@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Cloe y Marta intentan buscar ideas para el nuevo perfume. Cloe mira a Marta con admiración, y sus miradas se cruzan.",
+    "es": "Marta y Cloe buscan ideas para el nuevo perfume. Cloe mira a Marta con admiración y sus miradas se cruzan.",
     "en": "Cloe and Marta try to brainstorm ideas for the new perfume. Cloe gazes admiringly at Marta, and they lock eyes."
   },
+  "noMafin": false,
   "airDate": "2025-11-27"
 }
