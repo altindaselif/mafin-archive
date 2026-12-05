@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Marta nota angustiada a Fina durante el desayuno. Fina reclama a Tasio el engaño a Carmen. Fina visita a Claudia en la colonia, y esta la convence de ir con Miguel al dispensario para atenderse de dolores de cabeza recurrentes. Fina le confiesa a Miguel que ha tenido brucelosis y este le pide analíticas para comprobar que la enfermedad no ha regresado.",
+    "es": "Marta nota que Fina está angustiada durante el desayuno. Más tarde, Fina le reprocha a Tasio que haya engañado a Carmen. Después, visita a Claudia en la colonia, quien la convence de ir al dispensario para que Miguel la examine por sus dolores de cabeza recurrentes. Fina le cuenta que ha tenido brucelosis y él le pide unos análisis para comprobar que la enfermedad no haya regresado.",
     "en": "Marta notices that Fina seems distressed during breakfast. Fina confronts Tasio over his deception of Carmen. Fina visits Claudia in the colony, and she convinces her to go with Miguel to the dispensary to be seen for recurring headaches. Fina confesses to Miguel that she had brucellosis, and he asks her for blood tests to check that the illness has not returned."
   },
+  "noMafin": false,
   "airDate": "2026-05-25"
 }
