@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Brossard nombra a Pablo director financiero. Pablo anuncia las decisiones inhumanas que ha tomado para resolver la crisis financiera de la empresa.",
+    "es": "Brossard nombra a Pablo director financiero, y este anuncia las medidas inhumanas que ha debido tomar para afrontar la crisis económica de la empresa.",
     "en": "Brossard appoints Pablo as CFO. Pablo announces the inhumane decisions he has made to solve the company's financial crisis."
   },
+  "noMafin": false,
   "airDate": "2026-01-23"
 }
