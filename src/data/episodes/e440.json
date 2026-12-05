@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Cloe le enseña a Marta los nuevos uniformes de las dependientas. A Marta no le gustan, lo que provoca una discusión. Más tarde, Marta imita a Cloe delante de Pelayo y la critica.",
+    "es": "Cloe le enseña a Marta los nuevos uniformes de las dependientas. A Marta no le gustan, lo que provoca una discusión. Más tarde, Marta imita a Cloe delante de Pelayo, criticándola por su actitud soberbia.",
     "en": "Cloe shows Marta the new shop assistant uniforms. Marta dislikes them, leading to an argument. Later, Marta mimics Cloe to Pelayo and criticizes her."
   },
+  "noMafin": false,
   "airDate": "2025-11-19"
 }
