@@ -9,8 +9,9 @@
     "argue"
   ],
   "description": {
-    "es": "Digna le hace saber a Marta que sabe la razón por la que se niega a vender Mafinca debido a que Fina se lo confesó y le pide que se lo cuente a Damián. Marta y Fina discuten, primero sobre como Fina antepone su deseo de independencia por encima de la ayuda de Marta y cómo eso afecta su relación, y después sobre el por qué le ha ocultado que Digna estaba al tanto de lo que había pasado en Mafinca. Finalmente, ambas acuerdan que Marta debe contarle toda la verdad a Damián, y así lo hace.",
+    "es": "Digna le hace saber a Marta que conoce la razón por la que se niega a vender la Mafinca, pues Fina se lo ha contado, y le pide que se lo explique a Damián. Marta y Fina discuten, primero porque Fina antepone su deseo de independencia a la ayuda que Marta quiere ofrecerle y cómo eso afecta a su relación, y después porque le ha ocultado que Digna sabía lo ocurrido en Mafinca. Finalmente, ambas acuerdan que Marta debe contarle toda la verdad a Damián, y así lo hace..",
     "en": "Digna lets Marta know that she understands the reason she refuses to sell Mafinca, because Fina confessed it to her, and asks her to tell Damián. Marta and Fina argue, first about how Fina puts her wish for independence above Marta's help and how that affects their relationship, and then about why she hid the fact that Digna knew what had happened at Mafinca. In the end, they both agree that Marta must tell Damián the whole truth, and so she does."
   },
+  "noMafin": false,
   "airDate": "2026-06-15"
 }
