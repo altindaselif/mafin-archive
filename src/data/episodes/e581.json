@@ -7,8 +7,9 @@
   },
   "moods": [],
   "description": {
-    "es": "Fina y Marta discuten sobre las novedades de la perfumera y cómo Gabriel ha delatado los planes de compra de los de la Reina a Floral. Marta le propone a Fina que visite una casa en alquiler a las afueras de Toledo que considera que es una buena opción para ambas. Fina acepta visitarla, aunque se muestra renuente. Más tarde Damián piensa en hacer una contraoferta a Floral y para eso le pide a Marta vender Mafinca, ella se niega determinantemente.",
+    "es": "Fina y Marta hablan sobre las novedades de la perfumería y cómo Gabriel ha revelado a Floral los planes de compra de los De la Reina. Marta le propone visitar una casa en alquiler a las afueras de Toledo que considera una buena opción para las dos. Fina acepta, aunque con ciertas reservas. Más tarde, Damián considera hacer una contraoferta a Floral y le pide a Marta que venda Mafinca para conseguir el dinero, pero ella se niega rotundamente.",
     "en": "Fina and Marta argue about the latest news at the perfumery and how Gabriel has tipped off Floral about the de la Reinas' plans to buy. Marta suggests that Fina go and see a house for rent on the outskirts of Toledo that she thinks is a good option for them both. Fina agrees to see it, though she is reluctant. Later, Damián considers making a counteroffer to Floral, and for that he asks Marta to sell Mafinca, but she flatly refuses."
   },
+  "noMafin": false,
   "airDate": "2026-06-12"
 }
