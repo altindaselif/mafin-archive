@@ -5,10 +5,13 @@
     "es": "El de cuando Cloe pide distancia",
     "en": "The One Where Cloe Asks for Distance"
   },
-  "moods": [],
+  "moods": [
+    "cloe"
+  ],
   "description": {
-    "es": "Marta apoya y aconseja a Andrés sobre su ruptura con Valentina. Más tarde, al preguntar a Cloe por su supuesta cita, Cloe admite que fue una mentira y confiesa que sigue enamorada de Marta. Con sinceridad, le dice que no puede verla solo como amiga y que lo mejor es mantener distancia.",
+    "es": "Marta apoya y aconseja a Andrés sobre su ruptura con Valentina. Más tarde, le pregunta a Cloe por su supuesta cita, pero esta admite que era mentira y le confiesa que sigue enamorada de ella. Le explica que no puede verla solo como una amiga y que lo mejor es mantener las distancias.",
     "en": "Marta supports and advises Andrés about his breakup with Valentina. Later, when she asks Cloe about her supposed date, Cloe admits it was a lie and confesses that she is still in love with Marta. Honestly, she tells her that she can't see her only as a friend and that it's best to keep her distance."
   },
+  "noMafin": false,
   "airDate": "2026-06-23"
 }
