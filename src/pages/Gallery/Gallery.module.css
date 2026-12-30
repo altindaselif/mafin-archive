@@ -1,69 +1,7 @@
-/* ── One episode = one plate ── */
-.plate {
-  margin: 24px 0 0;
-}
-
-/* First plate sits closer to the volume rule; the rest get breathing room */
-.plate:first-of-type {
-  margin-top: 16px;
-}
-
-.plateHead {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-/* The site's seal, sitting at the head of every plate */
-.lozenge {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  background: var(--color-accent);
-  align-self: center;
-}
-
-.plateTitle {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-weight: 500;
-  /* 1,5 → 1,35 → 1,2rem. Bölüm başlığı dört fotoğrafı toplayan bir ara
-     levha, sayfa başlığıyla yarışmamalı.
-     Künye (.plateCap) ile ARASI KAPATILDI: 1,35 ve 0,83rem'de biri
-     23,8 öteki 14,6px'ti ve aynı satırda iki ayrı ölçekten konuşuyor
-     gibiydiler. Şimdi 21,1 ve 15,8 — tek bir başlık satırı. */
-  font-size: 1.2rem;
-  line-height: 1.15;
-}
-
-.plateCap {
-  color: var(--color-accent);
-  /* .plateTitle'a YAKLAŞTIRILDI (oran 0,75): bölüm numarası satırın
-     künyesi, okunamayacak kadar küçük kalmamalı. */
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.plateName {
-  color: var(--color-text-main);
-}
-
-.plateCount {
-  margin-left: auto;
-  flex: none;
-  color: var(--color-text-muted);
-  font-size: var(--section-count-size);
-  letter-spacing: var(--section-count-tracking);
-}
-
 /* ── Photo grid ── */
 .grid {
   list-style: none;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -102,64 +40,35 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  /* dikey karelerde yüzler üstte kalıyor */
+  object-position: 50% 15%;
   display: block;
 }
 
 /* ── Lightbox ── */
 .viewer {
-  position: relative;
   margin: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 14px;
 }
 
 .viewerImg {
-  max-width: 100%;
-  max-height: 82vh;
+  /* Çıkarılan paylar: Modal'ın boşlukları + alttaki PhotoNav satırı */
+  max-width: min(100%, calc(100vw - 114px));
+  max-height: calc(100vh - 146px);
+  max-height: calc(100dvh - 146px);
   object-fit: contain;
   border-radius: 2px;
 }
 
-.nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text-main);
-  transition: var(--transition-smooth);
-}
-
-.nav:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.navPrev {
-  left: 10px;
-}
-
-.navNext {
-  right: 10px;
-}
-
-.counter {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 3px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(43, 43, 43, 0.72);
-  color: #fff;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
+@media (max-width: 720px), (max-height: 560px) {
+  .viewerImg {
+    max-width: min(100%, calc(100vw - 54px));
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
+  }
 }
 
 @media (max-width: 560px) {
@@ -167,25 +76,15 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
-
-  /* Başlık ile künyesinin ORANI masaüstüyle aynı tutuluyor: orada
-     21,12 / 15,84 = 1,33. Mobilde künye 13,6px, yani başlık 18,1px
-     olmalı — 1,15rem tam oraya düşüyor (18,4px, oran 1,35).
-     Bir ara 1,3rem'e (20,8px) çıkarıldı ve telefonda fazla geldi; oran
-     1,53'e fırlıyor ve başlık dört fotoğrafı toplayan bir ARA levhanın
-     başlığı olmaktan çıkıp sayfa başlığı gibi duruyordu. */
-  .plateTitle {
-    font-size: 1.15rem;
-  }
-
-  .plateCap {
-    font-size: 0.85rem;
-  }
 }
-
 
 /* Araç çubuğu ile listenin arası — ortak ListToolbar'ın kendi boşluğu yok,
    sayfa kendi ritmine göre veriyor. */
 .toolbar {
   margin: 0 0 32px;
+}
+
+/* Sayfa değişince buraya dönülüyor; pay, sabit üst menü için. */
+.top {
+  scroll-margin-top: 96px;
 }

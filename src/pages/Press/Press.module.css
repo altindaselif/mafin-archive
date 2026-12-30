@@ -109,10 +109,7 @@
 }
 
 .date {
-  /* SANS, italik serif DEĞİL — ve Fandom'un tarihiyle BİREBİR aynı değer.
-     İki sayfa da aynı şeyi gösteriyordu (bir kaydın tarihi) ama iki ayrı
-     dille: burada Cormorant italik 1rem, Fandom'da Inter 0,75rem. Aynı
-     türden bilgi aynı görünmeli.
+  /* SANS, italik serif DEĞİL (önce Cormorant italik 1rem'di).
      Serif bu satırda gereksiz kalabalık yapıyordu: yanındaki yayın organı
      zaten büyük kapital, altındaki başlık zaten display serif — tarih de
      karakterli olunca künye üç ayrı sesle konuşuyordu.
@@ -120,9 +117,7 @@
      17,6px'te Inter'in ~13px'i kadar görünüyor ve italikte iyice
      inceliyordu. Punto o inceliği telafi etmek için çıkmıştı. Sans'ta o
      sorun yok, o yüzden 0,75rem ekranda bugünküyle hemen hemen aynı
-     büyüklükte duruyor — küçülmüş gibi görünmüyor.
-     TARİHİN AYRINTISI AYNI KALIYOR: burada gün+ay+yıl, Fandom'da ay+yıl.
-     Röportajın günü var, fandom kaydının yok. Eşitlenen yazı, veri değil. */
+     büyüklükte duruyor — küçülmüş gibi görünmüyor. */
   font-size: var(--row-meta-size);
   color: var(--color-text-muted);
 }
@@ -149,9 +144,9 @@
 .title {
   margin: 2px 0 0;
   font-family: var(--font-family-display);
-  /* Guía ve Fandom'un satır başlıklarıyla aynı: 1,3rem/600. Üç sayfa da
+  /* Guía'nın satır başlığıyla aynı: 1,3rem/600. İki sayfa da
      aynı işi yapıyor — bir kaydın adı, listenin içindeki en yüksek ses.
-     Burası 1,15rem/500 ile üçünün tek aykırısıydı.
+     Burası önce 1,15rem/500'dü.
      NOT: 1,15rem okuma ölçeği olarak duruyor ama o ölçek CÜMLELER için
      (boş liste iletileri yedi sayfada birden orada). Başlık cümle değil,
      ad. İkisi aynı basamakta olmak zorunda değil. */
@@ -191,7 +186,7 @@
   }
 
   /* Künye dar ekranda YAN YANA: alt alta kalsaydı her satır iki satır
-     daha uzardı. Fandom'un mobil kuralıyla aynı. */
+     daha uzardı. */
   .meta {
     flex-direction: row;
     align-items: baseline;
@@ -207,8 +202,7 @@
   .date {
     margin-left: auto;
     /* Punto BURADA DA geçersiz kılınmıyor: 0,88rem serifin mobil
-       telafisiydi. Fandom'un mobil kuralında da yalnızca hizalama var;
-       iki tarih masaüstünde olduğu gibi telefonda da aynı. */
+       telafisiydi. */
   }
 
   .cta {

@@ -3,6 +3,15 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  // Fotoğraf ve videolar R2'de; yerelde de yayındaki siteden gelsin.
+  server: {
+    proxy: {
+      "/media": {
+        target: "https://archivo.universomafin.workers.dev",
+        changeOrigin: true,
+      },
+    },
+  },
   /*
    * Dosya izleme Vite'ın varsayılanına (işletim sisteminin kendi bildirimleri)
    * bırakıldı. Eskiden `usePolling: true` ile 300 ms'de bir tüm dosya sistemi

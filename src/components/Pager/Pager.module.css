@@ -134,12 +134,34 @@
    Alternatifler elendi: kelimeleri okla değiştirmek ya da yazıyı
    küçültmek 47px'e inmeyi gerektiriyordu (okunmazdı), sayı penceresini
    daraltmak ise ekran genişliğini bileşenin içine sokardı. */
-/* Oluk 24 → 12px: 24'le gereken ekran 374px, yani 375px'lik telefonda
-   tek piksel pay. 12px'le 350px'e iniyor, 360px'lik Android'lerde de
-   10px pay kalıyor. */
 @media (max-width: 480px) {
   .pager {
-    gap: 12px;
+    gap: 8px;
+  }
+  .pages {
+    gap: 0;
+  }
+  .folio,
+  .gap {
+    min-width: 1.4rem;
+  }
+
+  /* Ortadaki sayfalarda dokuz kutu sığmıyordu (443px); en fazla yedi. */
+  .phoneHidden,
+  .phoneGap .folio {
+    display: none;
+  }
+  .phoneGap::before {
+    content: "…";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4rem;
+    height: 1.7rem;
+    font-family: var(--font-family-display);
+    font-style: italic;
+    color: var(--color-text-muted);
+    opacity: 0.5;
   }
 }
 

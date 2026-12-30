@@ -52,13 +52,6 @@ for (const k of Object.keys(days)) {
   days[k] = { n: days[k].n, y: Number(days[k].d.slice(0, 4)), t: days[k].t };
 }
 
-/* ── Stats sayacı ────────────────────────────────────────────────────
- * "Kaç bölüm yayınlandı" bugüne bağlı, build'de dondurulamaz — yarın
- * yanlış olur. O yüzden tarihleri gönderip saymayı tarayıcıya bırakıyoruz.
- * Tarihsiz bölümler her zaman sayılır (eski davranış korunuyor). */
-const airDates = episodes.filter((e) => e.airDate).map((e) => e.airDate).sort();
-const noDateCount = episodes.length - airDates.length;
-
 /* ── Günün sözü havuzu ───────────────────────────────────────────────
  * Tek kişilik replikler (diyaloglar quotes sayfasının script düzenini
  * gerektiriyor) ve karta sığacak kadar kısa olanlar. İspanyolca metin
@@ -70,15 +63,10 @@ const quotePool = quotes
   .sort((a, b) => a.episode - b.episode)
   .map((q) => ({ speaker: q.speaker, episode: q.episode, text: q.text }));
 
-/* ── Bölüm meta indeksi (Vídeos + Galería) ───────────────────────────
- * Bu iki sayfa episodes.js'in TAMAMINI (409 KB) import ediyordu ama
- * sadece başlık ve mood kullanıyorlar. Bölüm açıklamaları tek başına
- * 308 KB — yani verinin dörtte üçü — ve onlara yalnızca Guía'nın
- * ihtiyacı var. Sezon number'dan seasonOf() ile türediği için saklanmıyor.
- *
- * home.json'un aksine bu dosya fetch edilmiyor, import ediliyor: Vídeos
- * ve Galería zaten lazy chunk'lar, 62 KB oraya girince ana sayfayı
- * etkilemiyor — ve yükleniyor durumu yönetmeye gerek kalmıyor. */
+/* ── Bölüm meta indeksi (Vídeos) ─────────────────────────────────────
+ * Vídeos yalnızca başlık ve mood kullanıyor; açıklamalar verinin dörtte
+ * üçü ve onlara sadece Guía'nın ihtiyacı var. Sezon seasonOf() ile
+ * türediği için saklanmıyor. */
 const episodeMeta = {};
 for (const e of episodes) {
   episodeMeta[e.number] = { t: e.title, m: e.moods ?? [] };
@@ -86,7 +74,7 @@ for (const e of episodes) {
 
 const kb = (n) => (n / 1024).toFixed(1);
 
-const homeJson = JSON.stringify({ days, airDates, noDateCount, quotePool });
+const homeJson = JSON.stringify({ days, quotePool });
 mkdirSync(join(root, "public/data"), { recursive: true });
 writeFileSync(join(root, "public/data/home.json"), homeJson);
 
@@ -96,7 +84,7 @@ writeFileSync(join(root, "src/data/generated/episodeMeta.json"), metaJson);
 
 console.log(
   `home.json         ${kb(homeJson.length).padStart(6)} KB  ` +
-    `(${Object.keys(days).length} gün · ${airDates.length} tarih · ${quotePool.length} alıntı)\n` +
+    `(${Object.keys(days).length} gün · ${quotePool.length} alıntı)\n` +
     `episodeMeta.json  ${kb(metaJson.length).padStart(6)} KB  ` +
     `(${episodes.length} bölüm · başlık + mood)`
 );

@@ -1,43 +1,28 @@
 import styles from "./Stats.module.css";
 import { useLang } from "../../i18n.js";
-import { useHomeIndex } from "../../data/homeIndex.js";
 
 /*
  * "En cifras": the fandom's accounting of the story (compiled by a fan,
- * shared with permission). Yalnızca bu iki sabit elle güncellenir; bölüm
- * sayısı verinin kendisinden türer.
+ * shared with permission). Arşiv 3. sezonun finalinde kapanıyor, sayılar
+ * da orada duruyor.
  */
+const TOTAL_CHAPTERS = 726;
 const CHAPTERS_WITHOUT_FINA = 182;
-const CHAPTERS_OF_CALM = 58;
-
-/*
- * Yayınlanmış bölüm sayısı. Eskiden bölüm kataloğunun TAMAMI sadece bu
- * sayı için import ediliyordu; artık home.json'daki tarih listesinden
- * sayılıyor. Bugüne bağlı olduğu için build'de dondurulamaz — o yüzden
- * sayma işi burada, tarayıcıda yapılıyor.
- * Tarihsiz bölümler her zaman sayılır (eski davranış).
- */
-function airedCount(index) {
-  const today = new Date().toISOString().slice(0, 10);
-  return index.airDates.filter((d) => d <= today).length + index.noDateCount;
-}
+/* Sevgili oldukları 34. bölümden sonra araya kimsenin girmediği bölümler:
+   34-49, 148-185, 609-610, 704-726 */
+const CHAPTERS_OF_CALM = 79;
 
 /* The third parties who stood between them, and how long each lingered. */
 const THIRD_PARTIES = [
   { name: "Jaime", chapters: 98 },
   { name: "Pelayo", chapters: 326 },
   { name: "Cloe", chapters: 180 },
-  /* Bianca henüz gitmedi. Kapalı bir sayı yazılmıştı çünkü arşiv onun
-     veda bölümünü kataloglamıştı; dizi öyle bitirmedi, o bölümler de
-     siteden çıktı. Sayı yok demek "en curso" demek — sayaç dizi onu
-     uğurladığında yazılır. */
-  { name: "Bianca", chapters: null },
+  { name: "Bianca", chapters: 93 },
 ];
 
 const L = {
   label: { es: "En cifras", en: "In Numbers" },
   tercerosLabel: { es: "Los terceros", en: "The Third Parties" },
-  tercerosOngoing: { es: "en curso", en: "ongoing" },
   chaptersUnit: { es: "capítulos", en: "chapters" },
   verdict: {
     es: "Nadie ha podido destrozar a Mafin.",
@@ -47,21 +32,15 @@ const L = {
 
 export default function Stats() {
   const { t } = useLang();
-  const index = useHomeIndex();
 
-  // Veri gelmeden sayılar çizilmez; yer tutucu da göstermiyoruz çünkü
-  // bu bölüm sayfanın en altında, kullanıcı oraya varmadan veri geliyor.
-  if (!index) return null;
-
-  const TOTAL_CHAPTERS = airedCount(index);
   const STATS = [
     {
       value: TOTAL_CHAPTERS,
-      label: { es: "capítulos de la historia", en: "chapters of the story" },
+      label: { es: "capítulos en total", en: "chapters in total" },
     },
     {
       value: TOTAL_CHAPTERS - CHAPTERS_WITHOUT_FINA,
-      label: { es: "juntas en pantalla", en: "both on screen" },
+      label: { es: "las dos en la serie", en: "both on the show" },
     },
     {
       value: CHAPTERS_WITHOUT_FINA,
@@ -94,7 +73,7 @@ export default function Stats() {
             <li key={p.name} className={styles.tercero}>
               <span className={styles.terceroName}>{p.name}</span>
               <span className={styles.terceroChapters}>
-                {p.chapters ? `${p.chapters} ${t(L.chaptersUnit)}` : t(L.tercerosOngoing)}
+                {p.chapters} {t(L.chaptersUnit)}
               </span>
             </li>
           ))}

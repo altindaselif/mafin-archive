@@ -5,7 +5,8 @@ import { useLang } from "../../i18n.js";
  * Agradecimientos — arşive emeği geçenler.
  *
  * Ana sayfadaki ızgarada bilerek yok (orası tam 10 karo = 5x2), yalnızca
- * "Más" listesinden geçiliyor: kitabın sonundaki teşekkür sayfası gibi.
+ * "Más" listesinden ve sayfa altından geçiliyor: kitabın sonundaki
+ * teşekkür sayfası gibi.
  *
  * İşe göre değil kişiye göre gruplu. Önce işe göreydi, ama aynı kişi
  * birden fazla iş yapıyor — biri üç grupta birden geçiyordu ve liste
@@ -20,8 +21,8 @@ const PEOPLE = [
     handle: "@gini__us",
     url: "https://x.com/gini__us",
     work: {
-      es: "Compañera en la idea de este archivo · fotografías de rodaje",
-      en: "Partner in the idea for this archive · behind-the-scenes photographs",
+      es: "Fotos de rodaje y entrevistas",
+      en: "Behind-the-scenes photos and interviews",
     },
   },
   {
@@ -41,11 +42,19 @@ const PEOPLE = [
     },
   },
   {
-    handle: "@starryskyEN",
-    url: "https://x.com/starryskyEN",
+    handle: "@ay_ayno",
+    url: "https://x.com/ay_ayno",
     work: {
-      es: "Cortes de vídeo y subtítulos",
-      en: "Video edits and subtitles",
+      es: "Sinopsis · revisión del español",
+      en: "Synopses · Spanish proofreading",
+    },
+  },
+  {
+    handle: "@reyizag",
+    url: "https://x.com/reyizag",
+    work: {
+      es: "Revisión del español",
+      en: "Spanish proofreading",
     },
   },
   {
@@ -57,11 +66,11 @@ const PEOPLE = [
     },
   },
   {
-    handle: "@ay_ayno",
-    url: "https://x.com/ay_ayno",
+    handle: "@starryskyEN",
+    url: "https://x.com/starryskyEN",
     work: {
-      es: "Sinopsis · revisión del español",
-      en: "Synopses · Spanish proofreading",
+      es: "Cortes de vídeo y subtítulos",
+      en: "Video edits and subtitles",
     },
   },
   {
@@ -78,14 +87,6 @@ const PEOPLE = [
     work: {
       es: "Biografía y filmografía de Alba Brunet",
       en: "Alba Brunet's biography and filmography",
-    },
-  },
-  {
-    handle: "@reyizag",
-    url: "https://x.com/reyizag",
-    work: {
-      es: "Revisión del español",
-      en: "Spanish proofreading",
     },
   },
   {
@@ -130,40 +131,43 @@ const L = {
      sayılı, burada adı yazılmamış ya da yazılamayacak kadar küçük bir
      katkı yapmış olanlar ve okuyanlar içeri alınıyor. */
   closing: {
-    es: "Y a quienes ayudaron sin aparecer en esta lista, y a quienes lo leen: gracias.",
-    en: "And to everyone who helped without appearing on this list, and to everyone who reads it: thank you.",
+    es: "Y a quienes también ayudaron, y a quienes lo leen: gracias.",
+    en: "And to everyone else who helped, and to everyone who reads it: thank you.",
   },
-  /* KOLOFON, LİSTE DEĞİL. Listeye girmek için bir sebep yok: sayfanın
-     altyazısı "todo lo que hay aquí se lo debe a ellas" diyor ve arşivi
-     yapan kişi o cümlenin öznesi olamaz — kendine teşekkür etmiş olur.
-     Kitaplar bunu ayırır: teşekkür sayfası başkalarını anar, kolofon
-     kitabı kimin yaptığını kaydeder. Bu satır ikincisi.
-     Ses de ona göre: teşekkür cümlesi değil, künye. Fiil yok, isim
-     öbekleri var ve listedeki satırlarla aynı ayraçla (·) diziliyor. */
-  /* Cümle, künye satırı değil. Satır dilinde yazılınca listeyi
-     bitirmiyor, on ikinci bir teşekkür satırı gibi uzatıyordu.
-     İspanyolcası altyazıdaki kalıbı sürdürüyor ("LO escribieron…" →
-     "LO diseñó y LO programó"). Hesap adı cümlenin ortasında bağlantı
-     olduğu için metin ikiye bölük; virgül iki dilde de `after`da. */
+  /* Kolofon: teşekkür değil künye, arşivi kimin düşünüp kimin yaptığını
+     kaydediyor. Hesap adları bağlantı olduğu için cümle parçalı. */
   colophonBefore: {
-    /* "Este/This", "El/The" DEĞİL: sayfa kendinden bahsederken zaten
-       böyle diyor ("Compañera en la idea de este archivo"). İki dil de
-       aynı sözcükle başlasın. */
-    es: "Este archivo lo diseñó y lo programó ",
-    en: "This archive was designed and built by ",
+    es: "Este archivo lo idearon ",
+    en: "This archive was dreamed up by ",
   },
-  colophonAfter: {
-    es: ", que también escribió las sinopsis y reunió las entrevistas.",
-    en: ", who also wrote the synopses and gathered the interviews.",
+  colophonAnd: { es: " y ", en: " and " },
+  colophonMiddle: {
+    es: "El diseño, el código y las sinopsis son de ",
+    en: "The design, the code and the synopses are by ",
   },
 };
 
-/* Arşivi yapan kişi. Ayrı duruyor, PEOPLE'a girmiyor — gerekçesi
-   yukarıda. */
+/* Arşivi yapan kişi. PEOPLE'a girmiyor: kendine teşekkür etmiş olurdu. */
 const AUTHOR = {
   handle: "@annadewitt125",
   url: "https://x.com/annadewitt125",
 };
+
+/* Fikrin ortağı, listenin ilk satırı. */
+const PARTNER = PEOPLE[0];
+
+function Handle({ person }) {
+  return (
+    <a
+      className={styles.link}
+      href={person.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {person.handle}
+    </a>
+  );
+}
 
 export default function Acknowledgements() {
   const { t } = useLang();
@@ -186,18 +190,7 @@ export default function Acknowledgements() {
         {PEOPLE.map((p) => (
           <div key={p.handle} className={styles.entry}>
             <dt className={styles.person}>
-              {p.url ? (
-                <a
-                  className={styles.link}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {p.handle}
-                </a>
-              ) : (
-                p.handle
-              )}
+              {p.url ? <Handle person={p} /> : p.handle}
             </dt>
             <dd className={styles.work}>{t(p.work)}</dd>
           </div>
@@ -206,18 +199,15 @@ export default function Acknowledgements() {
 
       <p className={styles.closing}>{t(L.closing)}</p>
 
-      {/* Sayfanın kolofonu: kapanış cümlesinden sonra, düz bir cümle. */}
+      {/* Kolofon */}
       <p className={styles.colophon}>
         {t(L.colophonBefore)}
-        <a
-          className={styles.link}
-          href={AUTHOR.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {AUTHOR.handle}
-        </a>
-        {t(L.colophonAfter)}
+        <Handle person={PARTNER} />
+        {t(L.colophonAnd)}
+        <Handle person={AUTHOR} />.
+        <br />
+        {t(L.colophonMiddle)}
+        <Handle person={AUTHOR} />.
       </p>
     </div>
   );

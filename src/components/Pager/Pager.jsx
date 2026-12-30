@@ -56,6 +56,15 @@ export default function Pager({ currentPage, totalPages, onPageChange, label }) 
 
   const items = buildRange(currentPage, totalPages, 2);
 
+  // Phones have room for one neighbour on each side, not two. The outer
+  // pair is hidden there, or turned into "…" when none is next to it.
+  const phoneClass = (item, i) => {
+    if (Math.abs(item - currentPage) !== 2) return undefined;
+    if (item === 1 || item === totalPages) return undefined;
+    const outer = items[item < currentPage ? i - 1 : i + 1];
+    return typeof outer === "string" ? styles.phoneHidden : styles.phoneGap;
+  };
+
   return (
     <nav className={styles.pager} aria-label={label}>
       <button
@@ -67,13 +76,13 @@ export default function Pager({ currentPage, totalPages, onPageChange, label }) 
       </button>
 
       <ul className={styles.pages}>
-        {items.map((item) =>
+        {items.map((item, i) =>
           typeof item === "string" ? (
             <li key={item} className={styles.gap} aria-hidden="true">
               …
             </li>
           ) : (
-            <li key={item}>
+            <li key={item} className={phoneClass(item, i)}>
               <button
                 className={`${styles.folio} ${
                   item === currentPage ? styles.current : ""

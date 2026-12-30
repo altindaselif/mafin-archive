@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, lazy, useEffect } from "react";
 import { LanguageProvider } from "./i18n.js";
 import Header from "./components/Header/Header.jsx";
+import PageTitle from "./components/PageTitle/PageTitle.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import Home from "./pages/Home/Home.jsx";
 import NotFound from "./pages/NotFound/NotFound.jsx";
@@ -10,7 +11,7 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary.jsx";
 /*
  * Home dışındaki her sayfa kendi dosyasına ayrılır ve ancak kullanıcı o
  * sayfaya gittiğinde indirilir (code splitting). Böylece ana sayfaya giren
- * biri Galeri'nin, Prensa'nın, Fandom'un kodunu boşuna indirmez.
+ * biri Galeri'nin, Prensa'nın kodunu boşuna indirmez.
  *
  * Home lazy DEĞİL: açılış rotası olduğu için ayrı dosyaya almak fazladan
  * bir gidiş-geliş demek olurdu — ilk boyamayı geciktirirdi.
@@ -57,6 +58,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <ScrollToTop />
+      <PageTitle />
       <Header />
       <main>
         <ErrorBoundary routeKey={pathname}>

@@ -105,62 +105,25 @@ collections:
       # oysa boş kalması gerekiyor ki script doldursun.
       - { name: airDate, widget: hidden }
 
-  # ── Galleries: her kayıt bir bölümün foto albümü, fotolar R2'ye gider ──
+  # ── Galleries: her kayıt bir sezonun fotoğrafları, fotolar R2'ye gider ──
   - name: gallery
     label: Galleries
     label_singular: Gallery
     folder: src/data/gallery
     extension: json
     format: json
-    identifier_field: episode
-    summary: "Episode #{{fields.episode}}"
-    sortable_fields: [episode]
+    identifier_field: season
+    summary: "Season {{fields.season}}"
+    sortable_fields: [season]
     create: true
-    slug: "g{{fields.episode}}"
+    slug: "s{{fields.season}}"
     fields:
-      - { label: Episode number, name: episode, widget: number, value_type: int, min: 1, hint: "Only the number — 559, not 'Episode 559'" }
+      - { label: Season, name: season, widget: number, value_type: int, min: 1, max: 3 }
       - label: Photos
         name: photos
         widget: image
         multiple: true
         required: false
-
-  # ── Fandom: hayranların gönderdiği eserler ──
-  #
-  # Formdan gelen her aportación buraya `approved: false` olarak düşer.
-  # Sen okur, uygunsa "Yayında" kutusunu işaretlersin — site kendiliğinden
-  # güncellenir. İşaretlemediğin sürece kimse göremez.
-  #
-  # Sıralamayı "Onay bekleyenler" filtresiyle görmek için: üstteki
-  # sortable_fields'tan `approved`i seç.
-  - name: fandom
-    label: Fandom
-    label_singular: Submission
-    folder: src/data/fandom
-    extension: json
-    format: json
-    identifier_field: title
-    summary: "{{fields.date | date('DD/MM/YYYY')}} — {{fields.title}} — {{fields.author}}"
-    sortable_fields: [approved, date]
-    create: true
-    # Dosya adını CMS üretiyor; formdan gelenleri worker aynı kalıpta yazıyor.
-    # Sıralama tarihe göre, elle numara yok.
-    slug: "f{{fields.date | date('DD-MM-YYYY')}}-{{uuid_shorter}}"
-    fields:
-      - label: Type
-        name: type
-        widget: select
-        options: ["Canción", "Fanfic", "Arte", "Tendencia"]
-        hint: "The kind of work. These values are shown translated on the site"
-      - { label: Title, name: title, widget: string, hint: "The name of the work itself — 'Perfume de lavanda'" }
-      - { label: Author, name: author, widget: string, hint: "Name or handle — '@martafina_edits'" }
-      - { label: Link, name: url, widget: string, pattern: ['^https?://', "Must start with https://"], hint: "Full link to where the work is published" }
-      - { label: Note, name: note, widget: text, required: false, hint: "One line about the work, shown in quotes next to the author" }
-      # `widget: date` Sveltia'da kaldırıldı; Prensa koleksiyonuyla aynı kalıp.
-      - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, hint: "When it reached the archive. Filled in automatically for form submissions" }
-      # Bu kutu işaretlenmeden eser sitede GÖRÜNMEZ. Formdan gelenler
-      # her zaman işaretsiz gelir.
-      - { label: Published, name: approved, widget: boolean, default: false, hint: "Nothing appears on the site until you tick this" }
 
   # ── Quotes: each quote its own file under src/data/quotes/ ──
   - name: quotes
@@ -286,7 +249,7 @@ collections:
         options: ["Alba", "Marta"]
         hint: "Tick both when the interview is with the two of them together"
       # Yazılı mı video mu. Sitede hem süzgeç hem de satırdaki oynat işareti
-      # bu alandan geliyor. Değerler İspanyolca, Fandom'daki türlerle aynı
+      # bu alandan geliyor. Değerler İspanyolca
       # gerekçeyle: veride saklanan değer sabit, çevrilen yalnızca etiket.
       - label: Format
         name: format

@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.wrangler/
+# Eski oyunların kullanıcı sayıları, depoya girmesin
+worker/seed.sql
 .DS_Store
 public/data/home.json
 src/data/generated/

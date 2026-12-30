@@ -1,0 +1,68 @@
+.map {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.land {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  --size: 1;
+  fill: var(--color-accent);
+  fill-opacity: 0.8;
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.shown .dot {
+  opacity: 1;
+  transform: scale(var(--size));
+}
+
+.shown .active {
+  fill-opacity: 1;
+  transform: scale(calc(var(--size) * 1.4));
+}
+
+.tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--color-text-main);
+  pointer-events: none;
+}
+
+/* Harita daralınca noktalar da küçülüyor, telefonda büyütülüyor */
+@media (max-width: 720px) {
+  .dot {
+    --size: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}

@@ -18,8 +18,8 @@ export default function SectionTabs({
 }) {
   /*
    * `sections` ya düz string dizisi ya da {value, label} nesneleri.
-   * İkisi ayrı olmalı: Fandom'da tür DEĞERİ veride İspanyolca sabit
-   * ("Canción"), görünen etiket ise dile göre değişiyor ("Song").
+   * İkisi ayrı olmalı: Prensa'da DEĞER veride kısa ad ("Marta"),
+   * görünen etiket ise ayrı yazılabiliyor.
    */
   const items = [
     { value: null, label: allLabel },

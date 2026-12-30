@@ -82,10 +82,9 @@
 }
 
 /* ── Lightbox ─────────────────────────────────────────────────────────
-   Galería'nın görüntüleyicisiyle aynı: ortalanmış tam boy, iki yanda
-   yuvarlak gezinme düğmeleri, altında künye. */
+   Galería'nın görüntüleyicisiyle aynı: ortalanmış tam boy, altında
+   künye ve oklar (PhotoNav). */
 .viewer {
-  position: relative;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -94,48 +93,12 @@
 }
 
 .viewerImg {
-  max-width: 100%;
-  max-height: 78vh;
+  /* Çıkarılan paylar: Modal'ın boşlukları + alttaki PhotoNav satırı */
+  max-width: min(100%, calc(100vw - 114px));
+  max-height: calc(100vh - 146px);
+  max-height: calc(100dvh - 146px);
   object-fit: contain;
   border-radius: 2px;
-}
-
-.caption {
-  font-family: var(--font-family-display);
-  /* Küçük serif künye kademesi bir tık yukarı: bu yüz italikte ve
-     soluk renkte iyice inceliyor, tarih ve notlar o boyutta
-     okunmuyordu. */
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-}
-
-.nav {
-  position: absolute;
-  top: calc(50% - 14px);
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text-main);
-  transition: var(--transition-smooth);
-}
-
-.nav:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.navPrev {
-  left: 10px;
-}
-
-.navNext {
-  right: 10px;
 }
 
 /* ── Daraltma ─────────────────────────────────────────────────────────
@@ -144,6 +107,14 @@
 @media (max-width: 1080px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px), (max-height: 560px) {
+  .viewerImg {
+    max-width: min(100%, calc(100vw - 54px));
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
   }
 }
 

@@ -28,15 +28,12 @@ const paths = {
       <path d="M8.5 20c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" />
     </>
   ),
-  // Three figures shoulder to shoulder (community) — la afición
-  fandom: (
+  // Globe — el fandom
+  world: (
     <>
-      <circle cx="14" cy="10" r="2.7" />
-      <path d="M9.4 18.7c0-2.6 2-4.6 4.6-4.6s4.6 2 4.6 4.6" />
-      <circle cx="6.8" cy="12.5" r="2.4" />
-      <path d="M2.4 20c0-2.4 1.7-4.2 4-4.2.6 0 1.1.1 1.6.3" />
-      <circle cx="21.2" cy="12.5" r="2.4" />
-      <path d="M25.6 20c0-2.4-1.7-4.2-4-4.2-.6 0-1.1.1-1.6.3" />
+      <circle cx="14" cy="14" r="9" />
+      <ellipse cx="14" cy="14" rx="3.9" ry="9" />
+      <path d="M5 14h18" />
     </>
   ),
   // Camera — la prensa (body, viewfinder bump, lens)

@@ -19,7 +19,7 @@ const FOCUSABLE =
  * için modal hiç açılmamış gibi. Kapanınca da odak, modalı açan düğmeye
  * geri veriliyor ki kullanıcı listede yerini kaybetmesin.
  */
-export default function Modal({ open, onClose, wide = false, label, children }) {
+export default function Modal({ open, onClose, wide = false, photo = false, label, children }) {
   const { t } = useLang();
   const panelRef = useRef(null);
   const openerRef = useRef(null);
@@ -97,7 +97,7 @@ export default function Modal({ open, onClose, wide = false, label, children }) 
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className={`${styles.panel} ${wide ? styles.wide : ""}`}
+        className={`${styles.panel} ${wide ? styles.wide : ""} ${photo ? styles.photo : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button className={styles.close} onClick={onClose} aria-label={t(L.close)}>

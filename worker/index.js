@@ -1,7 +1,8 @@
 /*
- * Sitenin sunucu tarafı: R2'deki medyayı servis ediyor ve Fandom
- * formunun gönderimlerini alıyor. Statik dosyalar buraya uğramıyor,
- * yalnızca eşleşmeyen yollar düşüyor (/media/* ve sayfa adresleri).
+ * Sitenin sunucu tarafı: R2'deki medyayı servis ediyor ve
+ * Fandom haritası için ülkeleri sayıyor. Statik
+ * dosyalar buraya uğramıyor, yalnızca eşleşmeyen yollar düşüyor
+ * (/media/* ve sayfa adresleri).
  *
  * Medya neden Worker üzerinden: kovalar doğrudan bağlı olduğu için
  * dosyalar sitenin kendi adresinden geliyor ve Cloudflare'in önbelleğine
@@ -9,7 +10,7 @@
  * önbeleksiz, Türkiye'den kararsız.
  */
 
-import { handleFandom } from "./fandom.js";
+import { countVisit, listCountries } from "./visits.js";
 
 const BUCKETS = {
   videos: "VIDEOS",
@@ -89,11 +90,8 @@ export default {
       return serveMedia(request, env, url);
     }
 
-    /* Fandom bağış formu. Gelen her aportación depoya "onay bekliyor"
-       olarak düşüyor; hiçbiri doğrudan yayına çıkmıyor. */
-    if (url.pathname === "/api/fandom") {
-      return handleFandom(request, env);
-    }
+    if (url.pathname === "/api/visit") return countVisit(request, env);
+    if (url.pathname === "/api/countries") return listCountries(env);
 
     /* Geri kalanı statik varlık katmanına: dosya varsa onu, yoksa
        index.html'i döner (wrangler.jsonc'deki single-page-application

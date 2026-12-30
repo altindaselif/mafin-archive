@@ -28,19 +28,16 @@
     "not_found_handling": "single-page-application"
   },
 
-  // Turnstile'ın "bu jeton hangi sayfadan geldi" cevabını buna karşı
-  // doğruluyoruz. Gizli değil, o yüzden secret değil vars.
-  // ÖNEMLİ: canlıda localhost YAZILMAZ — yazılırsa saldırgan kendi
-  // makinesinden alınmış jetonla buraya istek atabilir.
-  "vars": {
-    "TURNSTILE_HOSTNAMES": "archivo.universomafin.workers.dev"
-  },
-
   // R2 kovaları doğrudan bağlanıyor: medya artık pub-*.r2.dev üzerinden
   // değil, sitenin kendi adresinden geliyor. O adres hız sınırlıydı,
   // önbeleksizdi ve Türkiye'den kararsız çalışıyordu.
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "mafin-videos" },
     { "binding": "PHOTOS", "bucket_name": "mafin-photos" }
+  ],
+
+  // Fandom haritasının ülke sayacı. Tablo: worker/schema.sql
+  "d1_databases": [
+    { "binding": "VISITS", "database_name": "mafin-visits", "database_id": "d8b34dcd-afe1-47b1-9013-4fec84e1d9cd" }
   ]
 }

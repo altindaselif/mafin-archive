@@ -24,8 +24,7 @@
  *
  * Build'e BAĞLI DEĞİL: bilerek. Build sırasında koşsaydı tarihler git'e
  * hiç düşmezdi, diff'te görünmezdi ve TVMaze çöktüğü gün site tarihsiz
- * yayınlanırdı. Elle (ya da zamanlanmış bir görevle) çalışır, çıktısı
- * normal bir commit olur.
+ * yayınlanırdı. Elle çalışır, çıktısı normal bir commit olur.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -41,7 +40,6 @@ const MAX_DRIFT = 5;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EPISODES_DIR = join(root, "src/data/episodes");
-const SEASON_INFO = join(root, "src/data/seasonInfo.js");
 
 const dry = process.argv.includes("--dry");
 
@@ -109,50 +107,6 @@ if (drift.length > MAX_DRIFT) {
   process.exit(1);
 }
 
-/* ── Sezon aralıkları ───────────────────────────────────────────────── */
-
-/* seasonInfo.js'teki tablo elle güncelleniyordu ve bayatlıyordu: 3. sezon
-   612'de biter yazıyordu, oysa sezon devam ediyordu. Aynı listeden
-   türetilebilen bir şeyin elle yazılmasına gerek yok. */
-const seasonRows = [];
-for (const [i, e] of ordered.entries()) {
-  const index = i + 1;
-  const row = seasonRows.at(-1);
-  if (!row || row.season !== e.season) {
-    seasonRows.push({
-      season: e.season,
-      firstEpisode: index,
-      lastEpisode: index,
-      year: String(e.airdate).slice(0, 4),
-    });
-  } else {
-    row.lastEpisode = index;
-  }
-}
-
-const seasonBlock =
-  "export const SEASON_RANGES = [\n" +
-  seasonRows
-    .map(
-      (r) =>
-        `  { season: ${r.season}, firstEpisode: ${r.firstEpisode}, ` +
-        `lastEpisode: ${r.lastEpisode}, year: "${r.year}" },`,
-    )
-    .join("\n") +
-  "\n];";
-
-const today = new Date().toISOString().slice(0, 10);
-const infoSrc = readFileSync(SEASON_INFO, "utf8");
-let infoNext = infoSrc.replace(
-  /export const SEASON_RANGES = \[[\s\S]*?\n\];/,
-  seasonBlock,
-);
-infoNext = infoNext.replace(
-  /Last synced: \d{4}-\d{2}-\d{2}, \d+ episodes\./,
-  `Last synced: ${today}, ${ordered.length} episodes.`,
-);
-const seasonChanged = infoNext !== infoSrc;
-
 /* ── Yaz ────────────────────────────────────────────────────────────── */
 
 if (!dry) {
@@ -163,7 +117,6 @@ if (!dry) {
     const next = { ...m.data, airDate: m.date };
     writeFileSync(m.path, JSON.stringify(next, null, 2) + "\n");
   }
-  if (seasonChanged) writeFileSync(SEASON_INFO, infoNext);
 }
 
 /* ── Özet ───────────────────────────────────────────────────────────── */
@@ -193,9 +146,3 @@ if (unknown.length) {
     `${tag}TVMaze'de henüz yok: ${unknown.length} bölüm (${unknown.slice(0, 8).join(", ")}${unknown.length > 8 ? ", …" : ""})`,
   );
 }
-console.log(
-  `${tag}sezon tablosu: ${seasonChanged ? "güncellendi" : "değişiklik yok"}  ` +
-    seasonRows
-      .map((r) => `S${r.season} ${r.firstEpisode}–${r.lastEpisode}`)
-      .join(" · "),
-);

@@ -1,14 +1,13 @@
 /*
- * Home ve Stats'ın paylaştığı hafif veri indeksi.
+ * Ana sayfanın hafif veri indeksi.
  *
  * scripts/build-home-index.mjs tarafından üretilen public/data/home.json'ı
  * okur. Bundle'a gömmek yerine fetch ediyoruz: 87 KB'lık veri JS'in içinde
  * olsaydı, parse edilene kadar sayfadaki hiçbir resim yüklenmeye başlamazdı.
  * Böylece hero ve bölüm kartları anında çiziliyor, veri paralel geliyor.
  *
- * İstek modül seviyesinde tek sefer yapılır ve sonucu saklanır — Home ile
- * Stats aynı anda isteyince iki fetch değil, tek fetch olur; sayfalar arası
- * gidip gelirken de tekrar indirilmez.
+ * İstek modül seviyesinde tek sefer yapılır ve sonucu saklanır; sayfalar
+ * arası gidip gelirken tekrar indirilmez.
  */
 import { useEffect, useState } from "react";
 

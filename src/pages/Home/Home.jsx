@@ -23,7 +23,7 @@ const SECTIONS = [
     desc: { es: "Cada mirada, beso y lágrima, en vídeo.", en: "Every look, kiss and tear, on video." } },
   { to: "/gallery", icon: "gallery",
     title: { es: "Galería", en: "Gallery" },
-    desc: { es: "Fotografías de cada capítulo.", en: "Photographs from every chapter." } },
+    desc: { es: "Fotos de rodaje de cada temporada.", en: "Behind-the-scenes photos." } },
   { to: "/outfits", icon: "outfits",
     title: { es: "Vestuario", en: "The Outfits" },
     desc: { es: "Cada conjunto que llevó Mafin.", en: "Every outfit Mafin wore." } },
@@ -39,9 +39,9 @@ const SECTIONS = [
   { to: "/press", icon: "press",
     title: { es: "Prensa", en: "Press" },
     desc: { es: "Mafin en los medios.", en: "Mafin in the press." } },
-  { to: "/fandom", icon: "fandom",
+  { to: "/fandom", icon: "world",
     title: { es: "El Fandom", en: "The Fandom" },
-    desc: { es: "Lo que la afición ha creado.", en: "What the fandom has made." } },
+    desc: { es: "Desde dónde se sigue a Mafin.", en: "Where Mafin is followed from." } },
 ];
 
 const L = {

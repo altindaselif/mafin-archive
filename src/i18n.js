@@ -70,7 +70,7 @@ export function useLang() {
 }
 
 /*
- * Tarih biçimlendirme. Dört sayfa (Guía, Actrices, Prensa, Fandom) aynı
+ * Tarih biçimlendirme. Üç sayfa (Guía, Actrices, Prensa) aynı
  * yerel ayar tablosunu ve aynı toLocaleDateString çağrısını ayrı ayrı
  * taşıyordu — biri güncellenince diğerleri geride kalıyordu.
  */

@@ -213,7 +213,7 @@
 .grid {
   display: grid;
   /* Fixed 5 columns: ten tiles form a clean 5×2 with no orphan gaps.
-     Eskiden 4 sütun / 8 karttı; Vestuario ve El Fandom eklenince 10 oldu
+     Eskiden 4 sütun / 8 karttı; iki bölüm daha eklenince 10 oldu
      ve 4 sütunda son sıra iki boş hücreyle kalıyordu.
      Responsive steps below keep it balanced at every width. */
   grid-template-columns: repeat(5, 1fr);
@@ -349,7 +349,7 @@
 
    Satır düzeni ikonu başlığın yanına alıp iki satırı birden siliyor.
    Izgara düzeni DOM'a dokunmadan kuruluyor: ikon iki satıra yayılıyor,
-   başlık ve açıklama sağda üst üste. Prensa, El Fandom ve
+   başlık ve açıklama sağda üst üste. Prensa ve
    Agradecimientos'taki satır diliyle aynı — telefonda arşivin her yeri
    liste gibi okunuyor. */
 @media (max-width: 560px) {

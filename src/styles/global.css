@@ -15,11 +15,11 @@
   --shadow-soft: 0 8px 30px rgba(43, 43, 43, 0.06);
   --shadow-lift: 0 16px 40px rgba(43, 43, 43, 0.12);
   /* ── Liste satırı ────────────────────────────────────────────────
-     Guía, Prensa ve Fandom aynı satırı çiziyor ama üçü ayrı CSS
+     Guía ve Prensa aynı satırı çiziyor ama ikisi ayrı CSS
      modülü: `.title`'ları aynı sınıf değil, ayrı dosyalarda yazılmış
      adaşlar. Bu yüzden kaymışlardı (başlık 1,15 / 1,3 / 1,3).
-     Tipografi burada, yoğunluk sayfanın kendi işi — Prensa'nın 33
-     satırı sıkı, Fandom'un birkaç satırı ferah olmalı. */
+     Tipografi burada, yoğunluk sayfanın kendi işi — Prensa'nın
+     uzun listesi sıkı olmalı. */
   /* ── Sayfalar arası ortak kademeler ──────────────────────────────
      Role göre bağlandılar, değere göre değil: `0.72rem` sitede on iki
      yerde geçiyor ama hepsi aynı iş değil. Değere göre bağlamak mood
@@ -234,8 +234,7 @@ body.no-scroll {
 }
 
 /* ── Hap düğmesi ─────────────────────────────────────────────────────
-   "Cargar más" ile Fandom'un gönderi düğmesi birebir aynıydı: iki ayrı
-   dosyada, sekizer bildirim. */
+   "Cargar más" düğmesi. */
 .pill-button {
   padding: 12px 32px;
   border: 1px solid var(--color-accent);

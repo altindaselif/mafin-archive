@@ -31,8 +31,7 @@ const L = {
      ve 0,18em harf aralığıyla diziliyor, uzun etiket mobilde tek başına
      bir satır kaplıyordu (ölçüldü: 210,7px / 327px). Yanındaki sekmeler
      zaten neyin süzüldüğünü söylüyor, isim tekrar ediyordu.
-     Fandom'daki "Todas" ile aynı — iki sayfa aynı kalıbı kullanıyor.
-     İspanyolca dişil: entrevista da obra da dişil, "Todos" olmaz. */
+     İspanyolca dişil: entrevista dişil, "Todos" olmaz. */
   allFormats: { es: "Todas", en: "All" },
   interview: { es: "entrevista", en: "interview" },
   interviews: { es: "entrevistas", en: "interviews" },
@@ -53,12 +52,11 @@ const WHO = ["Marta", "Alba", "Alma"];
 
 /* Sekmede kısa ad, satırda tam ad. Sekmeler sayfanın büyük tipografik
    ayrımı, orada soyadı kalabalık yapıyor; satırdaki künye ise kimin
-   konuştuğunu kesin söylemeli. Veride saklanan değer yine kısa olan —
-   Fandom'daki tür/etiket ayrımıyla aynı gerekçe. */
+   konuştuğunu kesin söylemeli. Veride saklanan değer yine kısa olan. */
 const FULL_NAME = { Marta: "Marta Belmonte", Alba: "Alba Brunet" };
 
 /* Biçim DEĞERLERİ İspanyolca sabit (veride ve CMS'te böyle duruyorlar),
-   çevrilen yalnızca etiket — Fandom'daki türlerle aynı gerekçe. */
+   çevrilen yalnızca etiket. */
 const FORMATS = ["texto", "vídeo"];
 const FORMAT_LABEL = {
   texto: { es: "Escritas", en: "Written" },
@@ -149,8 +147,7 @@ export default function Press() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {/* Künye tek sütunda alt alta — Fandom'daki satırın
-                        aynısı. Tarih ayrı bir sütundayken, farklı
+                    {/* Künye tek sütunda alt alta. Tarih ayrı bir sütundayken, farklı
                         uzunluktaki tarihler ("3 noviembre" / "20 enero")
                         yan yana tırtıklı duruyordu. */}
                     <span className={styles.meta}>

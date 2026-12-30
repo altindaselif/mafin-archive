@@ -1,0 +1,36 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 36px;
+}
+
+/* Sabit genişlik: künye uzayıp kısaldıkça oklar yerinden oynamasın */
+.label {
+  min-width: 9.5em;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-family-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.nav {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  transition: var(--transition-smooth);
+}
+
+.nav:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
