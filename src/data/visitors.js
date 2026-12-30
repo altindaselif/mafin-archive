@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 const SAMPLE = {
   AD: 1, AE: 1, AR: 2, AT: 1, AU: 1, AZ: 1, BA: 1, BE: 1, BO: 1, BR: 2,
-  BY: 1, CA: 1, CH: 1, CL: 2, CO: 2, CR: 1, CY: 1, CZ: 1, DE: 1, DK: 1,
+  BY: 1, CA: 1, CH: 1, CL: 2, CO: 2, CR: 1, CU: 1, CY: 1, CZ: 1, DE: 1, DK: 1,
   DO: 1, DZ: 1, EC: 1, ES: 3, FI: 1, FR: 1, GB: 2, GF: 1, GR: 1, GT: 1,
   HK: 1, HN: 1, HR: 1, HU: 1, ID: 1, IE: 1, IN: 1, IT: 2, JP: 1,
   KW: 1, KZ: 1, LU: 1, LV: 1, MA: 1, MK: 1, MT: 1, MX: 3, MY: 1, NI: 1,
