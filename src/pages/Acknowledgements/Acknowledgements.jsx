@@ -26,6 +26,14 @@ const PEOPLE = [
     },
   },
   {
+    handle: "@mrscoulterr",
+    url: "https://x.com/mrscoulterr",
+    work: {
+      es: "Pruebas del sitio y fe en él desde el principio",
+      en: "Site testing, and faith in it from the start",
+    },
+  },
+  {
     handle: "@hudriemd",
     url: "https://x.com/hudriemd",
     work: {
@@ -103,14 +111,6 @@ const PEOPLE = [
     work: {
       es: "Mafin en cifras",
       en: "Mafin in numbers",
-    },
-  },
-  {
-    handle: "@mrscoulterr",
-    url: "https://x.com/mrscoulterr",
-    work: {
-      es: "Pruebas del sitio y fe en él desde el principio",
-      en: "Site testing, and faith in it from the start",
     },
   },
 ];
