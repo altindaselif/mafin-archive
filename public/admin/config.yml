@@ -226,15 +226,15 @@ collections:
     extension: json
     format: json
     identifier_field: outlet
-    summary: "{{fields.date | date('DD/MM/YYYY')}} · {{fields.people}} · {{fields.format}} — {{fields.title.en}}"
+    summary: "{{fields.date | date('DD/MM/YYYY')}} · {{fields.people | alma}} · {{fields.format}} — {{fields.title.en}}"
     sortable_fields:
       fields: [date, outlet]
       default: { field: date, direction: descending }
-    # Sitedeki sekmelerle aynı ayrım: yalnız Marta, yalnız Alba, ikisi birden (Alma)
+    # Sitedeki sekmelerle aynı ayrım. `alma` ve `press_tab` index.html'de tanımlı.
     view_groups:
       default: who
       groups:
-        - { name: who, label: Who, field: people }
+        - { name: who, label: Who, field: "{{fields.people | press_tab}}", pattern: '[^|]+' }
         - { name: format, label: Format, field: format }
         - { name: year, label: Year, field: date, pattern: '\d{4}' }
     view_filters:
@@ -264,12 +264,14 @@ collections:
         options: ["Alba", "Marta"]
         hint: "Tick both when the interview is with the two of them together"
       # Yazılı mı video mu. Sitede hem süzgeç hem de satırdaki oynat işareti
-      # bu alandan geliyor. Değerler İspanyolca
-      # gerekçeyle: veride saklanan değer sabit, çevrilen yalnızca etiket.
+      # bu alandan geliyor. Değerler İspanyolca:
+      # veride saklanan değer sabit, çevrilen yalnızca etiket.
       - label: Format
         name: format
         widget: select
-        options: ["texto", "vídeo"]
+        options:
+          - { label: Written, value: "texto" }
+          - { label: Video, value: "vídeo" }
         default: "texto"
         hint: "A written piece or a filmed one"
       - { label: URL, name: url, widget: string, pattern: ["^https://\\S+$", "Must start with https://"], hint: "Full link to the article, starting with https://" }

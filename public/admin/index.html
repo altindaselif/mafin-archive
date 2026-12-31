@@ -13,5 +13,17 @@
       integrity="sha384-RLtcd9CqELpEsRjFSfjeuFep8Mqe8LEdjKlOHtoCQlBs0iL1O0yRcpFzwIOsu3qW"
       crossorigin="anonymous"
     ></script>
+    <!-- Basın listesi sitedeki sekmelerle aynı: Marta, Alba, Alma. Panel
+         grupları alfabetik diziyor; baştaki boşluklar ekranda görünmüyor
+         ama sırayı belirliyor. `|` onları kırpılmaktan koruyor,
+         config.yml'deki pattern de `|` işaretini atıyor. -->
+    <script>
+      const alma = (people) =>
+        people.includes("Marta") && people.includes("Alba") ? "Alma" : people;
+      const order = { Marta: "|  Marta", Alba: "| Alba", Alma: "|Alma" };
+
+      CMS.registerStringTransformation("alma", alma);
+      CMS.registerStringTransformation("press_tab", (people) => order[alma(people)] ?? people);
+    </script>
   </body>
 </html>
