@@ -226,8 +226,21 @@ collections:
     extension: json
     format: json
     identifier_field: outlet
-    summary: "{{fields.date | date('DD/MM/YYYY')}} — {{fields.outlet}}"
-    sortable_fields: [date]
+    summary: "{{fields.date | date('DD/MM/YYYY')}} · {{fields.people}} · {{fields.format}} — {{fields.title.en}}"
+    sortable_fields:
+      fields: [date, outlet]
+      default: { field: date, direction: descending }
+    # Sitedeki sekmelerle aynı ayrım: yalnız Marta, yalnız Alba, ikisi birden (Alma)
+    view_groups:
+      default: who
+      groups:
+        - { name: who, label: Who, field: people }
+        - { name: format, label: Format, field: format }
+        - { name: year, label: Year, field: date, pattern: '\d{4}' }
+    view_filters:
+      filters:
+        - { name: video, label: Video, field: format, pattern: '^vídeo$' }
+        - { name: text, label: Written, field: format, pattern: '^texto$' }
     create: true
     # Dosya adını CMS üretiyor. Sıralama tarihe göre, elle numara yok.
     slug: "p{{fields.date | date('DD-MM-YYYY')}}-{{uuid_shorter}}"
