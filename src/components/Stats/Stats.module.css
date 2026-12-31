@@ -136,4 +136,17 @@
   .item {
     padding: 0 8px;
   }
+
+  /* Üç etiket de iki satır: kısası tek satırda kalıyordu */
+  .ownLine {
+    display: block;
+  }
+}
+
+/* Dar sütunda iki haneli sayılar tek satıra sığıyor, üç haneliler bölünüyordu.
+   Sayı telefonda hep kendi satırında. */
+@media (max-width: 600px) {
+  .terceroCount {
+    display: block;
+  }
 }

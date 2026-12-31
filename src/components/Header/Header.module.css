@@ -152,10 +152,11 @@
 .burger {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px; /* simge "MAFIN" harfleriyle aynı boyda */
   background: none;
   border: none;
-  padding: 8px;
+  padding: 12px;
+  margin-right: -12px; /* çizgiler sayfa kenarıyla hizalı */
 }
 
 .burger span {
@@ -273,6 +274,18 @@
     border-bottom-color: transparent;
   }
 
+  /* Ana sayfanın tepesinde çubuk şeffaf kalıyor, rengi menü veriyor.
+     İkisi ayrı ayrı belirince iki kutu gibi görünüyordu. */
+  .menuOverHero {
+    background: transparent;
+  }
+
+  .brand,
+  .burger {
+    position: relative;
+    z-index: 1;
+  }
+
   .nav {
     position: absolute;
     top: 72px;
@@ -285,6 +298,8 @@
     /* Tam opak: hem arkasındaki hero hem de perde sızıyordu. */
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
+    /* Menünün zemini üst çubuğun altına da uzanıyor: tek parça açılıyor */
+    box-shadow: 0 -80px 0 var(--color-bg);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);

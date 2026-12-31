@@ -44,7 +44,8 @@ export default function Stats() {
     },
     {
       value: CHAPTERS_WITHOUT_FINA,
-      label: { es: "sin Fina", en: "without Fina" },
+      label: { es: "sin", en: "without" },
+      short: true, // "Fina" telefonda alt satıra iner, diğer etiketler gibi
     },
   ];
 
@@ -61,7 +62,10 @@ export default function Stats() {
         {STATS.map((stat) => (
           <div key={stat.label.en} className={styles.item}>
             <dd className={styles.value}>{stat.value}</dd>
-            <dt className={styles.name}>{t(stat.label)}</dt>
+            <dt className={styles.name}>
+              {t(stat.label)}
+              {stat.short && <> <span className={styles.ownLine}>Fina</span></>}
+            </dt>
           </div>
         ))}
       </dl>
@@ -73,7 +77,8 @@ export default function Stats() {
             <li key={p.name} className={styles.tercero}>
               <span className={styles.terceroName}>{p.name}</span>
               <span className={styles.terceroChapters}>
-                {p.chapters} {t(L.chaptersUnit)}
+                <span className={styles.terceroCount}>{p.chapters}</span>{" "}
+                {t(L.chaptersUnit)}
               </span>
             </li>
           ))}

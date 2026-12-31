@@ -156,7 +156,7 @@ export default function Header() {
     <header
       className={`${styles.header} ${solid ? styles.solid : styles.transparent} ${
         menuOpen ? styles.menuOpenHeader : ""
-      }`}
+      } ${menuOpen && isHome && !scrolled ? styles.menuOverHero : ""}`}
     >
       {/* Perde. `.inner`den ÖNCE duruyor ki menü onun üstünde boyansın:
           ikisi de konumlandırılmış kardeş, sonraki kazanıyor. Dekoratif

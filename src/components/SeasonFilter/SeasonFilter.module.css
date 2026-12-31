@@ -46,3 +46,23 @@
 .off {
   visibility: hidden;
 }
+
+/* Telefonda üç sezon tek satırda: harf arası daralıyor, yazı en dar
+   ekranlarda biraz küçülüyor. */
+@media (max-width: 720px) {
+  .filter {
+    flex-wrap: nowrap;
+    gap: clamp(6px, 2.6vw, 18px);
+  }
+
+  .season {
+    padding-inline: 0;
+    font-size: min(var(--tab-size), 3.3vw);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .slot > span {
+    transform: translateX(0.015em);
+  }
+}
