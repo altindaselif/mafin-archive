@@ -89,7 +89,11 @@ export default function Fandom() {
         <p className={styles.sentence}>{visitors ? t(sentence) : "\u00a0"}</p>
       </div>
 
-      <div className={styles.groups}>
+      {/* Liste gelene kadar yeri dursun, sayfanın altı zıplamasın */}
+      <div
+        className={styles.groups}
+        style={visitors ? undefined : { minHeight: "100vh" }}
+      >
         {groups.map((g) => (
           <section key={g.name.en} className={styles.group}>
             <h2 className={styles.continent}>
