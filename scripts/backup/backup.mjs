@@ -13,7 +13,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
-const DEST = process.argv[2] ?? "/Volumes/Elif/Diziler/Mafin/Site Backup";
+const DEST = path.resolve(process.argv[2] ?? "/Volumes/Elif/Diziler/Mafin/Site Backup");
 const SITE = "https://archivo.universomafin.workers.dev";
 const PORT = 8799;
 const p2 = (n) => String(n).padStart(2, "0");
@@ -60,6 +60,8 @@ const matches = (buf, f) =>
 async function photos() {
   // Panelden açılan klasörler 0 baytlık "gallery/" kaydı bırakıyor, dosya değil
   const files = (await photoList()).filter((f) => !(f.size === 0 && f.key.endsWith("/")));
+  if (!files.length) throw new Error("fotoğraf listesi boş geldi");
+  const sizeOnly = files.filter((f) => f.etag.includes("-")).length;
   const dir = path.join(DEST, "Photos");
   let fresh = 0;
   let verified = 0;
@@ -98,7 +100,7 @@ async function photos() {
     }
   }
   await Promise.all(Array.from({ length: 8 }, worker));
-  return `Fotoğraflar: ${verified}/${files.length} doğrulandı, ${fresh} yeni`;
+  return `Fotoğraflar: ${verified}/${files.length} doğrulandı, ${fresh} yeni${sizeOnly ? ` (${sizeOnly} dosyada yalnızca boyut)` : ""}`;
 }
 
 async function videos() {

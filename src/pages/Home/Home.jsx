@@ -88,7 +88,9 @@ export default function Home() {
     if (!pool?.length) return null; // veri yok / havuz boş -> kart çizilmez
     const now = new Date();
     const dayOfYear = Math.floor(
-      (now - new Date(now.getFullYear(), 0, 0)) / 86_400_000
+      (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+        Date.UTC(now.getFullYear(), 0, 0)) /
+        86_400_000
     );
     const seed = (now.getFullYear() * 366 + dayOfYear) * 2654435761;
     return pool[seed % pool.length];

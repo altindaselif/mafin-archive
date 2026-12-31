@@ -140,6 +140,13 @@ export default function Header() {
     if (isHome) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Zaten açık olan sayfanın adına basınca adres değişmiyor, menü açık kalıyordu.
+  const closeOnLink = (e) => {
+    if (!e.target.closest("a")) return;
+    setMoreOpen(false);
+    setMenuOpen(false);
+  };
+
   const solid = !isHome || scrolled || menuOpen;
   const moreActive = MORE_LINKS.some((l) => l.to === pathname);
   const linkClass = ({ isActive }) =>
@@ -161,7 +168,12 @@ export default function Header() {
       />
 
       <div className={styles.inner}>
-        <Link to="/" className={styles.brand} onClick={scrollTopIfHome}>
+        <Link to="/" className={styles.brand}
+          onClick={() => {
+            setMenuOpen(false);
+            scrollTopIfHome();
+          }}
+        >
           Mafin
         </Link>
 
@@ -181,6 +193,7 @@ export default function Header() {
         <nav
           id="site-nav"
           className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}
+          onClick={closeOnLink}
         >
           <NavLink to="/" end className={linkClass} onClick={scrollTopIfHome}>
             <StableLabel field={L.home} />

@@ -15,6 +15,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { seasonOf } from "../src/data/seasonInfo.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 /* Dosya adına göre sırala: readdirSync'in sırası işletim sistemine bağlı,
@@ -72,6 +73,18 @@ for (const e of episodes) {
   episodeMeta[e.number] = { t: e.title, m: e.moods ?? [] };
 }
 
+/* ── Guía: sezon başına bir dosya ────────────────────────────────────
+ * Sayfa aynı anda tek sezon gösteriyor; hepsini indirmek yavaş telefonda
+ * bekletiyordu. Sayfanın bütün sezonlar hakkında bilmesi gerekenler
+ * (bölüm numaraları, temalar) küçük bir indekste. */
+const byNumber = [...episodes].sort((a, b) => a.number - b.number);
+const guideIndex = {
+  numbers: byNumber.map((e) => e.number),
+  moods: [...new Set(byNumber.flatMap((e) => e.moods ?? []))],
+};
+const seasons = {};
+for (const e of byNumber) (seasons[seasonOf(e.number)] ??= []).push(e);
+
 const kb = (n) => (n / 1024).toFixed(1);
 
 const homeJson = JSON.stringify({ days, quotePool });
@@ -81,6 +94,10 @@ writeFileSync(join(root, "public/data/home.json"), homeJson);
 const metaJson = JSON.stringify(episodeMeta);
 mkdirSync(join(root, "src/data/generated"), { recursive: true });
 writeFileSync(join(root, "src/data/generated/episodeMeta.json"), metaJson);
+writeFileSync(join(root, "src/data/generated/guideIndex.json"), JSON.stringify(guideIndex));
+for (const [s, list] of Object.entries(seasons)) {
+  writeFileSync(join(root, `src/data/generated/guide-s${s}.json`), JSON.stringify(list));
+}
 
 console.log(
   `home.json         ${kb(homeJson.length).padStart(6)} KB  ` +

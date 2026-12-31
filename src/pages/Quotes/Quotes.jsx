@@ -7,6 +7,7 @@ import ListToolbar from "../../components/ListToolbar/ListToolbar.jsx";
 import NameSwitcher from "../../components/NameSwitcher/NameSwitcher.jsx";
 import quotes from "../../data/quotes.js";
 import { SEASONS, seasonOf } from "../../data/seasonInfo.js";
+import { fold } from "../../lib/text.js";
 import { useLang } from "../../i18n.js";
 
 const L = {
@@ -75,12 +76,12 @@ export default function Quotes() {
   }, [activeSeason, deferredQuery, speaker]);
 
   const filtered = useMemo(() => {
-    const q = deferredQuery.trim().toLowerCase();
+    const q = fold(deferredQuery.trim());
     return quotes.filter((quote) => {
       // Season narrows the volume first; search and voice act within it.
       if (seasonOf(quote.episode) !== activeSeason) return false;
       const bySpeaker = speaker === "All" || quote.speaker === speaker;
-      const byText = !q || t(quote.text).toLowerCase().includes(q);
+      const byText = !q || fold(t(quote.text)).includes(q);
       return bySpeaker && byText;
     });
   }, [deferredQuery, speaker, activeSeason, t]);

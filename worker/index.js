@@ -5,8 +5,7 @@
  * (/media/* ve sayfa adresleri).
  *
  * Medya neden Worker üzerinden: kovalar doğrudan bağlı olduğu için
- * dosyalar sitenin kendi adresinden geliyor ve Cloudflare'in önbelleğine
- * giriyor. Eskiden `pub-*.r2.dev` kullanılıyordu — hız sınırlı,
+ * dosyalar sitenin kendi adresinden geliyor. Eskiden `pub-*.r2.dev` kullanılıyordu — hız sınırlı,
  * önbeleksiz, Türkiye'den kararsız.
  */
 
@@ -74,6 +73,8 @@ async function serveMedia(request, env, url) {
   headers.set("etag", object.httpEtag);
   headers.set("accept-ranges", "bytes");
   headers.set("x-content-type-options", "nosniff");
+  // Depoya resim yerine HTML/SVG yüklenirse içindeki kod sitede çalışmasın
+  if (kind === "photos") headers.set("content-security-policy", "sandbox");
   headers.set("cache-control", MEDIA_CACHE[kind] ?? MEDIA_CACHE.photos);
 
   // Gövde yoksa koşullu istek eşleşmiş demektir: içerik değişmemiş.

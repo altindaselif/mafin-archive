@@ -15,10 +15,15 @@ import MoodTags from "../../components/MoodTags/MoodTags.jsx";
 import Pager from "../../components/Pager/Pager.jsx";
 import EpisodeGap from "../../components/EpisodeGap/EpisodeGap.jsx";
 import ListToolbar from "../../components/ListToolbar/ListToolbar.jsx";
-import episodes from "../../data/episodes.js";
+import {
+  episodeMoods,
+  episodeNumbers,
+  loadSeason,
+  loaded,
+} from "../../data/episodes.js";
 import episodeGaps from "../../data/episodeGaps.js";
 import { formatDate, useLang } from "../../i18n.js";
-import { seasonsIn } from "../../data/seasonInfo.js";
+import { seasonOf, seasonsIn } from "../../data/seasonInfo.js";
 import {
   EXCLUSIONS,
   filterCollection,
@@ -55,8 +60,8 @@ const fmtMonthYear = (iso, lang) =>
 
 const PAGE_SIZE = 30; // keeps each "page" of the guide a comfortable scroll
 
-const ALL_MOODS = orderMoods(episodes.flatMap((e) => e.moods));
-const SEASONS = seasonsIn(episodes);
+const ALL_MOODS = orderMoods(episodeMoods);
+const SEASONS = seasonsIn(episodeNumbers, seasonOf);
 
 /* Kasıtlı boşlukların listedeki yeri. Veri sabit olduğu için bir kez,
    modül seviyesinde hesaplanıyor.
@@ -66,18 +71,21 @@ const SEASONS = seasonsIn(episodes);
    kataloglanmış bölümden türüyor; o bölüm henüz yoksa null kalıyor ve
    künye aralığı açık uçlu yazıyor. */
 const GAPS = episodeGaps.map((gap) => {
-  const before = episodes.filter((e) => e.number < gap.from).at(-1);
-  const after = episodes.find((e) => e.number > gap.from);
+  const before = episodeNumbers.filter((n) => n < gap.from).at(-1);
+  const after = episodeNumbers.find((n) => n > gap.from);
   return {
     ...gap,
-    after: before?.number ?? null,
-    to: after ? after.number - 1 : null,
+    after: before ?? null,
+    to: after ? after - 1 : null,
   };
 });
 
 export default function Episodes() {
   const { lang, t } = useLang();
   const [activeSeason, setActiveSeason] = useState(1);
+  const [, setArrived] = useState(null); // sezon inince yeniden çizdirir
+  const [loadError, setLoadError] = useState(null);
+  const episodes = loaded[activeSeason]; // inene kadar undefined
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query); // keeps typing responsive as the guide grows
   const [activeMoods, setActiveMoods] = useState(new Set());
@@ -86,6 +94,18 @@ export default function Episodes() {
   const [searchParams, setSearchParams] = useSearchParams();
   const skipPageReset = useRef(false); // deep-link sets its own page
   const scrollTarget = useRef(null); // episode number to scroll to after paging
+
+  useEffect(() => {
+    if (loaded[activeSeason]) return;
+    let current = true;
+    loadSeason(activeSeason).then(
+      () => current && setArrived(activeSeason),
+      (err) => current && setLoadError(err),
+    );
+    return () => {
+      current = false;
+    };
+  }, [activeSeason]);
 
   // Any change of season, search, or moods starts again at the first folio —
   // unless a deep link just set the season/page on purpose.
@@ -101,17 +121,17 @@ export default function Episodes() {
   useEffect(() => {
     const ep = searchParams.get("ep");
     if (!ep) return;
-    const target = episodes.find((e) => e.number === Number(ep));
-    if (target) {
-      const seasonEps = episodes.filter((e) => e.season === target.season);
-      const idx = seasonEps.findIndex((e) => e.number === target.number);
+    const number = Number(ep);
+    if (episodeNumbers.includes(number)) {
+      const season = seasonOf(number);
+      const idx = episodeNumbers.filter((n) => seasonOf(n) === season).indexOf(number);
       skipPageReset.current = true; // keep the page we compute below
       setQuery("");
       setActiveMoods(new Set());
-      setActiveSeason(target.season);
+      setActiveSeason(season);
       setPage(Math.floor(idx / PAGE_SIZE) + 1);
-      setExpandedId(target.id);
-      scrollTarget.current = target.number;
+      setExpandedId(number);
+      scrollTarget.current = number;
     }
     setSearchParams({}, { replace: true });
   }, [searchParams, setSearchParams]);
@@ -122,13 +142,13 @@ export default function Episodes() {
   /* Guía açıklamalarda da arıyor — Vídeos'tan tek farkı bu. */
   const filtered = useMemo(
     () =>
-      filterCollection(episodes, {
+      filterCollection(episodes ?? [], {
         query: deferredQuery,
         moods: activeMoods,
         season: activeSeason,
         searchText: (ep) => `${ep.number} ${t(ep.title)} ${t(ep.description)}`,
       }),
-    [deferredQuery, activeMoods, activeSeason, t],
+    [episodes, deferredQuery, activeMoods, activeSeason, t],
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -158,7 +178,9 @@ export default function Episodes() {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       scrollTarget.current = null;
     }
-  }, [currentPage, expandedId]);
+  }, [episodes, currentPage, expandedId]);
+
+  if (loadError) throw loadError; // ErrorBoundary gösteriyor
 
   return (
     <div
@@ -183,9 +205,13 @@ export default function Episodes() {
       </div>
 
       <ListToolbar
-        count={`${filtered.length} ${
-          filtered.length === 1 ? t(L.episode) : t(L.episodes)
-        }`}
+        count={
+          episodes
+            ? `${filtered.length} ${
+                filtered.length === 1 ? t(L.episode) : t(L.episodes)
+              }`
+            : "…"
+        }
       >
         <SeasonFilter
           seasons={SEASONS}
@@ -194,14 +220,18 @@ export default function Episodes() {
         />
       </ListToolbar>
 
-      <ul className={styles.list}>
+      <ul
+        className={styles.list}
+        aria-busy={!episodes}
+        style={episodes ? undefined : { minHeight: "100vh" }}
+      >
         {paged.map((ep) => {
-          const expanded = expandedId === ep.id;
+          const expanded = expandedId === ep.number;
           /* Boşluk kendi yerini bölüm numarasından buluyor, sıradan
              değil: sayfalama değişse de 611'in hemen ardında kalıyor. */
           const gap = showGaps ? GAPS.find((g) => g.after === ep.number) : null;
           return (
-            <Fragment key={ep.id}>
+            <Fragment key={ep.number}>
               <li
                 id={`guide-ep-${ep.number}`}
                 className={`${styles.row} ${expanded ? styles.rowOpen : ""}`}
@@ -211,15 +241,15 @@ export default function Episodes() {
                   className={styles.rowMain}
                   role="button"
                   tabIndex={0}
-                  onClick={() => setExpandedId(expanded ? null : ep.id)}
+                  onClick={() => setExpandedId(expanded ? null : ep.number)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setExpandedId(expanded ? null : ep.id);
+                      setExpandedId(expanded ? null : ep.number);
                     }
                   }}
                   aria-expanded={expanded}
-                  aria-label={`${t(L.readAria)} ${ep.number}`}
+                  aria-label={`${t(L.readAria)} ${ep.number}: ${t(ep.title)}`}
                 >
                   <span className={styles.number}>
                     {String(ep.number).padStart(2, "0")}
@@ -268,7 +298,7 @@ export default function Episodes() {
         label={t(L.pagerAria)}
       />
 
-      {filtered.length === 0 && <p className="empty-note">{t(L.empty)}</p>}
+      {episodes && filtered.length === 0 && <p className="empty-note">{t(L.empty)}</p>}
     </div>
   );
 }

@@ -30,6 +30,9 @@
 /hero.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/hero-mobile.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /favicon.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

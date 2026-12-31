@@ -24,7 +24,7 @@ const NOT_FOUND = { es: "Página no encontrada", en: "Page not found" };
 export default function PageTitle() {
   const { pathname } = useLocation();
   const { t } = useLang();
-  const path = pathname.replace(/\/+$/, "") || "/";
+  const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   const title =
     path === "/" ? SITE : `${t(TITLES[path] ?? NOT_FOUND)} · ${SITE}`;
 

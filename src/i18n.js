@@ -26,7 +26,8 @@ export const COMMON = {
 function resolve(field, lang) {
   if (field == null) return "";
   if (typeof field === "string") return field;
-  return field[lang] ?? field[DEFAULT_LANG] ?? Object.values(field)[0] ?? "";
+  // `||`: panel boş bırakılan çeviriyi "" olarak kaydediyor
+  return field[lang] || field[DEFAULT_LANG] || Object.values(field).find(Boolean) || "";
 }
 
 /* Static helper for non-component code; always DEFAULT_LANG.
@@ -80,5 +81,6 @@ const LONG_DATE = { day: "numeric", month: "long", year: "numeric" };
 export function formatDate(iso, lang = DEFAULT_LANG, opts = LONG_DATE) {
   if (!iso) return "";
   const locale = DATE_LOCALE[lang] ?? DATE_LOCALE[DEFAULT_LANG];
-  return new Date(iso).toLocaleDateString(locale, opts);
+  // Yalnız gün yazan tarih UTC sayılıyor; UTC demezsek Amerika'da bir gün geri düşüyor
+  return new Date(iso).toLocaleDateString(locale, { timeZone: "UTC", ...opts });
 }

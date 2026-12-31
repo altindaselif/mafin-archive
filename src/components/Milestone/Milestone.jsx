@@ -32,6 +32,8 @@ export default function Milestone({ item, index }) {
   const [playing, setPlaying] = useState(false); // video DOM'a girdi mi
   const [ready, setReady] = useState(false); // ilk kare çizilebilir mi
 
+  const [noPoster, setNoPoster] = useState(false); // posteri eklenmemiş
+
   // Reveal-on-scroll (bir kez çalışır)
   useEffect(() => {
     const node = ref.current;
@@ -50,7 +52,7 @@ export default function Milestone({ item, index }) {
 
   // Kart ekrana girip çıktıkça onStage'i güncelle
   useEffect(() => {
-    if (!item.video || prefersReducedMotion()) return;
+    if (!item.video || prefersReducedMotion() || navigator.connection?.saveData) return;
     const node = ref.current;
     const observer = new IntersectionObserver(
       ([entry]) => setOnStage(entry.isIntersecting),
@@ -103,9 +105,8 @@ export default function Milestone({ item, index }) {
       <Link
         className={styles.card}
         to={`/videos?ep=${item.episode}`}
-        aria-label={`${epLabel} — ${t(item.title)}`}
       >
-        {item.video ? (
+        {item.video && !noPoster ? (
           <div className={styles.cardFrame}>
             <img
               className={styles.cardMedia}
@@ -113,6 +114,7 @@ export default function Milestone({ item, index }) {
               alt=""
               loading="lazy"
               decoding="async"
+              onError={() => setNoPoster(true)}
             />
             {playing && (
               <video

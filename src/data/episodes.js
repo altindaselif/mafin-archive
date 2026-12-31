@@ -1,15 +1,26 @@
 /*
- * Each episode lives in its own file under ./episodes/. Globbed at build
- * time, sorted by number. Season is NOT stored in the data — it's derived
- * from the episode number here (single source of truth in seasonInfo.js),
- * so editors never touch it and it can never be wrong.
+ * Guía'nın bölümleri, sezon sezon. Dosyaları scripts/build-indexes.mjs
+ * src/data/episodes/ klasöründen üretiyor.
+ *
+ * Sayfa 1. sezonla açıldığı için o doğrudan geliyor, diğerleri istenince.
+ * Sezon veride yazmıyor, bölüm numarasından türüyor (seasonInfo.js).
  */
-import { seasonOf } from "./seasonInfo.js";
+import first from "./generated/guide-s1.json";
+import index from "./generated/guideIndex.json";
 
-const modules = import.meta.glob("./episodes/*.json", { eager: true });
+const files = import.meta.glob(["./generated/guide-s*.json", "!./generated/guide-s1.json"], {
+  import: "default",
+});
 
-const episodes = Object.values(modules)
-  .map((m) => ({ ...m.default, season: seasonOf(m.default.number) }))
-  .sort((a, b) => a.number - b.number);
+const withSeason = (list, season) => list.map((e) => ({ ...e, season }));
 
-export default episodes;
+/* Yüklenmiş sezonlar: { 1: [...], 2: [...] } */
+export const loaded = { 1: withSeason(first, 1) };
+
+export async function loadSeason(season) {
+  loaded[season] ??= withSeason(await files[`./generated/guide-s${season}.json`](), season);
+  return loaded[season];
+}
+
+export const episodeNumbers = index.numbers;
+export const episodeMoods = index.moods;

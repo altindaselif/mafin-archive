@@ -90,7 +90,7 @@ if (sampleCount > 0) {
         character.toLowerCase(),
         Number(season),
         Number(order),
-        `outfits/${f}`,
+        `outfits/s${Number(season)}/${character.toLowerCase()}/${f}`,
         false,
       ),
     );

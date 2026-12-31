@@ -1,3 +1,5 @@
+import { fold } from "./text.js";
+
 /*
  * Guía ve Vídeos sayfalarının paylaştığı liste mantığı.
  *
@@ -44,7 +46,7 @@ export function toggleMood(active, mood) {
  * tuş vuruşunda 1232 gereksiz dizi demekti.
  */
 export function filterCollection(items, { query = "", moods, season, searchText }) {
-  const q = query.trim().toLowerCase();
+  const q = fold(query.trim());
 
   const include = [];
   const exclude = [];
@@ -55,6 +57,6 @@ export function filterCollection(items, { query = "", moods, season, searchText 
     if (item.season !== season) return false;
     if (exclude.some((m) => item.moods.includes(m))) return false;
     if (include.length && !item.moods.some((m) => include.includes(m))) return false;
-    return !q || searchText(item).toLowerCase().includes(q);
+    return !q || fold(searchText(item)).includes(q);
   });
 }

@@ -13,6 +13,8 @@ backend:
   # sveltia-cms-auth Worker'ı — GitHub OAuth uygulamasının kimlik
   # bilgileri orada şifreli duruyor, burada değil.
   base_url: https://sveltia-cms-auth.universomafin.workers.dev
+  # Yalnız herkese açık depolar; editörün gizli depolarına erişim istenmiyor.
+  auth_scope: public_repo
 
 # Where images live (galleries, posters, actress photos)
 media_folder: public/img
@@ -172,7 +174,7 @@ collections:
     slug: "m{{fields.episode}}-{{uuid_shorter}}"
     fields:
       - { label: Episode, name: episode, widget: number, value_type: int, min: 1, hint: "Only the number — 559, not 'Episode 559'. The milestones are ordered by this" }
-      - { label: Video file, name: video, widget: compute, value: "timeline-ep{{fields.episode}}.mp4", hint: "Filled in automatically. The clip must already be uploaded to R2 under timeline/ with this exact name" }
+      - { label: Video file, name: video, widget: compute, value: "timeline-ep{{fields.episode}}.mp4", hint: "Filled in automatically. The clip must already be uploaded to R2 under timeline/ with this exact name, and its poster added to public/img/timeline-posters/ (same name, .jpg)" }
       - label: Title
         name: title
         widget: object
@@ -257,4 +259,4 @@ collections:
         options: ["texto", "vídeo"]
         default: "texto"
         hint: "A written piece or a filmed one"
-      - { label: URL, name: url, widget: string, hint: "Full link to the article, starting with https://" }
+      - { label: URL, name: url, widget: string, pattern: ["^https://\\S+$", "Must start with https://"], hint: "Full link to the article, starting with https://" }
