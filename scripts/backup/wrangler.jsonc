@@ -1,0 +1,8 @@
+{
+  "name": "backup-list-photos",
+  "compatibility_date": "2025-08-01",
+  "main": "list-photos.js",
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "mafin-photos", "remote": true }
+  ]
+}

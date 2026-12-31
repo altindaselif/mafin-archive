@@ -42,14 +42,30 @@ async function serveMedia(request, env, url) {
     return new Response("Not found", { status: 404 });
   }
 
-  const key = decodeURIComponent(rest.join("/"));
+  let key;
+  try {
+    key = decodeURIComponent(rest.join("/"));
+  } catch {
+    return new Response("Not found", { status: 404 }); // bozuk % kodlaması
+  }
 
   // `range`: video oynatma parça parça istek atar, bu olmadan sarma çalışmaz.
   // `onlyIf`: tarayıcı elindeki sürümü sorarsa 304 dönebilelim.
-  const object = await bucket.get(key, {
-    range: request.headers,
-    onlyIf: request.headers,
-  });
+  let object;
+  try {
+    object = await bucket.get(key, {
+      range: request.headers,
+      onlyIf: request.headers,
+    });
+  } catch (err) {
+    // Dosyanın sonundan ötesi istendiğinde R2 hata fırlatıyor
+    const file = request.headers.has("range") ? await bucket.head(key) : null;
+    if (!file) throw err;
+    return new Response(null, {
+      status: 416,
+      headers: { "content-range": `bytes */${file.size}` },
+    });
+  }
 
   if (!object) return new Response("Not found", { status: 404 });
 
@@ -57,6 +73,7 @@ async function serveMedia(request, env, url) {
   object.writeHttpMetadata(headers); // content-type, content-encoding…
   headers.set("etag", object.httpEtag);
   headers.set("accept-ranges", "bytes");
+  headers.set("x-content-type-options", "nosniff");
   headers.set("cache-control", MEDIA_CACHE[kind] ?? MEDIA_CACHE.photos);
 
   // Gövde yoksa koşullu istek eşleşmiş demektir: içerik değişmemiş.
