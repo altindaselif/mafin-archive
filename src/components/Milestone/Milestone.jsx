@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import Thumb from "../Thumb/Thumb.jsx";
 import { COMMON, useLang } from "../../i18n.js";
 import { VIDEO_BASE_URL, TIMELINE_PATH } from "../../config.js";
+import videos from "../../data/videos.json";
 import styles from "./Milestone.module.css";
+
+/* Sahnesi eklenmemiş an, videoya değil bölümün özetine gidiyor */
+const SCENES = new Set(videos.map((v) => v.episode));
 
 /* Hızlı scroll'da her kartın videosunu tetiklememek için: kart ekranda
    bu kadar süre KALIRSA video yüklenmeye başlar. */
@@ -104,18 +108,24 @@ export default function Milestone({ item, index }) {
       <span className={styles.dot} aria-hidden="true" />
       <Link
         className={styles.card}
-        to={`/videos?ep=${item.episode}`}
+        to={`${SCENES.has(item.episode) ? "/videos" : "/guide"}?ep=${item.episode}`}
       >
-        {item.video && !noPoster ? (
+        {item.video ? (
           <div className={styles.cardFrame}>
-            <img
-              className={styles.cardMedia}
-              src={posterFor(item.video)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              onError={() => setNoPoster(true)}
-            />
+            {noPoster ? (
+              !ready && (
+                <Thumb label={epLabel} ratio="16 / 7" tone={index} className={styles.cardBlank} />
+              )
+            ) : (
+              <img
+                className={styles.cardMedia}
+                src={posterFor(item.video)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={() => setNoPoster(true)}
+              />
+            )}
             {playing && (
               <video
                 ref={videoRef}

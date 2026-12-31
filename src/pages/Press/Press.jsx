@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import styles from "./Press.module.css";
+import useKept from "../../lib/useKept.js";
 import SectionTabs from "../../components/SectionTabs/SectionTabs.jsx";
 import ListToolbar from "../../components/ListToolbar/ListToolbar.jsx";
 import NameSwitcher from "../../components/NameSwitcher/NameSwitcher.jsx";
@@ -70,8 +71,8 @@ const matchesWho = (item, who) =>
 
 export default function Press() {
   const { lang, t } = useLang();
-  const [who, setWho] = useState(WHO[0]);
-  const [format, setFormat] = useState(null); // null = todas
+  const [who, setWho] = useKept("press-who", WHO[0]);
+  const [format, setFormat] = useKept("press-format", null); // null = todas
 
   const shown = useMemo(
     () =>

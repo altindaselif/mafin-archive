@@ -128,6 +128,15 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  // Menü açıkken telefon yan çevrilirse masaüstü menüsü geliyor, sayfa kilitli kalmasın.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const wide = window.matchMedia("(min-width: 721px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    wide.addEventListener("change", onWide);
+    return () => wide.removeEventListener("change", onWide);
+  }, [menuOpen]);
+
   // Reset transient UI state on navigation.
   useEffect(() => {
     setMoreOpen(false);

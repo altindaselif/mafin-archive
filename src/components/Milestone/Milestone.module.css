@@ -94,6 +94,11 @@
   display: block;
 }
 
+.cardFrame .cardBlank {
+  position: absolute;
+  inset: 0;
+}
+
 /* Video, ilk karesi çizilebilir hale gelene kadar saydam durur — böylece
    yüklenirken posterin üstünde siyah bir kare parlamaz. */
 .cardVideo {

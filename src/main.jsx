@@ -11,6 +11,7 @@ countVisit();
 /* Site güncellenince açık kalmış sekme eski dosyaları arıyor. Bir kez
    yenileyip yeni sürümü alıyoruz; yine olmazsa hata sayfası görünüyor. */
 window.addEventListener("vite:preloadError", (event) => {
+  if (!navigator.onLine) return; // çevrimdışıyken yenilemek siteyi kapatıyor
   const KEY = "reloaded-at";
   try {
     if (Date.now() - Number(sessionStorage.getItem(KEY)) < 60_000) return;

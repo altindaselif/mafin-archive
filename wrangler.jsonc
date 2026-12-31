@@ -8,6 +8,10 @@
   "name": "archivo",
   "compatibility_date": "2025-08-01",
 
+  // Eski sürümlerin ayrı adresleri kapalı: kaldırılan kod orada çalışmaya
+  // devam ediyordu.
+  "preview_urls": false,
+
   // Medya isteklerini karşılayan kod. Statik dosyalar buraya uğramıyor —
   // yalnızca eşleşmeyen yollar (/media/* ve sayfa adresleri) geliyor.
   "main": "worker/index.js",

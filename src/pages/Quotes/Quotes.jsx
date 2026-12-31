@@ -1,5 +1,6 @@
-import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useRef } from "react";
 import styles from "./Quotes.module.css";
+import useKept from "../../lib/useKept.js";
 import SearchInput from "../../components/SearchInput/SearchInput.jsx";
 import SeasonFilter from "../../components/SeasonFilter/SeasonFilter.jsx";
 import Pager from "../../components/Pager/Pager.jsx";
@@ -64,14 +65,19 @@ const PAGE_SIZE = 25; // same folio length as the episode guide
 
 export default function Quotes() {
   const { t } = useLang();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKept("quotes-query", "");
   const deferredQuery = useDeferredValue(query);
-  const [speaker, setSpeaker] = useState("All");
-  const [activeSeason, setActiveSeason] = useState(1);
-  const [page, setPage] = useState(1);
+  const [speaker, setSpeaker] = useKept("quotes-speaker", "All");
+  const [activeSeason, setActiveSeason] = useKept("quotes-season", 1);
+  const [page, setPage] = useKept("quotes-page", 1);
 
   // Any change of season, search, or voice starts again at the first folio
+  const firstRun = useRef(true); // geri dönüşte sayfa sıfırlanmasın
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
     setPage(1);
   }, [activeSeason, deferredQuery, speaker]);
 

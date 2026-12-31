@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import styles from "./Outfits.module.css";
+import useKept from "../../lib/useKept.js";
 import SeasonFilter from "../../components/SeasonFilter/SeasonFilter.jsx";
 import ListToolbar from "../../components/ListToolbar/ListToolbar.jsx";
 import NameSwitcher from "../../components/NameSwitcher/NameSwitcher.jsx";
@@ -59,7 +60,7 @@ export default function Outfits() {
   const { t } = useLang();
 
   const characters = useMemo(() => charactersIn(outfits), []);
-  const [character, setCharacter] = useState(characters[0] ?? null);
+  const [character, setCharacter] = useKept("outfits-who", characters[0] ?? null);
 
   const forCharacter = useMemo(
     () => outfits.filter((o) => o.character === character),
@@ -70,7 +71,7 @@ export default function Outfits() {
   /* Sezon TÜRETİLİYOR, efektle sıfırlanmıyor: karakter değişince seçili
      sezon o karakterde yoksa kendiliğinden ilk sezona düşüyor. Efektle
      yapılsaydı araya bir render girip bir kare boş liste görünürdü. */
-  const [wantedSeason, setWantedSeason] = useState(null);
+  const [wantedSeason, setWantedSeason] = useKept("outfits-season", null);
   const activeSeason = seasons.includes(wantedSeason) ? wantedSeason : seasons[0];
 
   const shown = useMemo(

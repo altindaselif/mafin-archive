@@ -107,7 +107,9 @@ async function videos() {
   const dir = path.join(DEST, "Videos");
   await run("rclone", ["copy", "r2:mafin-videos", dir, "--transfers", "4", "--backup-dir", path.join(OLD, "Videos")]);
   const out = await run("rclone", ["check", "r2:mafin-videos", dir, "--one-way"]);
-  return `Videolar: ${out.match(/(\d+) matching files/)?.[1] ?? "?"} doğrulandı, ${out.match(/(\d+) differences/)?.[1] ?? "?"} fark${/hashes could not be checked/.test(out) ? ` (${out.match(/(\d+) hashes could not be checked/)[1]} dosyada yalnızca boyut)` : ""}`;
+  const matching = Number(out.match(/(\d+) matching files/)?.[1] ?? 0);
+  if (!matching) throw new Error("video listesi boş");
+  return `Videolar: ${matching} doğrulandı, ${out.match(/(\d+) differences/)?.[1] ?? "?"} fark${/hashes could not be checked/.test(out) ? ` (${out.match(/(\d+) hashes could not be checked/)[1]} dosyada yalnızca boyut)` : ""}`;
 }
 
 async function code() {

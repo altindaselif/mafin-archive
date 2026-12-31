@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState } from "react";
 import styles from "./Timeline.module.css";
 import Milestone from "../../components/Milestone/Milestone.jsx";
 import TimelineGap from "../../components/TimelineGap/TimelineGap.jsx";
@@ -24,6 +24,10 @@ const L = {
 /* Sezon ayracının çapası. İki yerde birden kuruluyor (bağlantı ve
    başlık), o yüzden tek bir yerden türüyor. */
 const anchorOf = (season) => `temporada-${season}`;
+
+/* Paylaşılan sezon bağlantısı (#temporada-2): sayfa sonradan çizildiği için
+   tarayıcı yerini bulamıyor, ilk açılışta biz götürüyoruz. */
+let landing = window.location.hash.slice(1);
 
 /* Hangi sezonlar var: veriden türüyor, elle yazılmıyor. Yeni bir sezon
    JSON'a girince şerit kendiliğinden büyüyor. */
@@ -53,6 +57,10 @@ export default function Timeline() {
   /* Yukarı düğmesi yalnızca MOBİLDE çizilir (CSS'te gizleniyor); burada
      tutulan tek şey ne kadar aşağıda olduğumuz. */
   const [farDown, setFarDown] = useState(false);
+  useLayoutEffect(() => {
+    if (landing) document.getElementById(landing)?.scrollIntoView({ behavior: "instant" });
+    landing = "";
+  }, []);
   useEffect(() => {
     const onScroll = () =>
       setFarDown(window.scrollY > window.innerHeight * TO_TOP_AFTER);

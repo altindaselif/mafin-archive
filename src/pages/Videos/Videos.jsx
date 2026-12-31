@@ -3,10 +3,12 @@ import {
   useDeferredValue,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import styles from "./Videos.module.css";
+import useKept from "../../lib/useKept.js";
 import SearchInput from "../../components/SearchInput/SearchInput.jsx";
 import MoodFilter from "../../components/MoodFilter/MoodFilter.jsx";
 import SeasonFilter from "../../components/SeasonFilter/SeasonFilter.jsx";
@@ -109,11 +111,11 @@ const EAGER_CARDS = 6;
 
 export default function Videos() {
   const { t } = useLang();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKept("videos-query", "");
   const deferredQuery = useDeferredValue(query); // typing stays responsive on large lists
-  const [activeMoods, setActiveMoods] = useState(new Set());
-  const [activeSeason, setActiveSeason] = useState(1);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [activeMoods, setActiveMoods] = useKept("videos-moods", new Set());
+  const [activeSeason, setActiveSeason] = useKept("videos-season", 1);
+  const [visibleCount, setVisibleCount] = useKept("videos-count", PAGE_SIZE);
   const [playing, setPlaying] = useState(null); // the video object shown in the modal
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -159,7 +161,12 @@ export default function Videos() {
   );
 
   // New search / filter → back to the first page of results.
+  const firstRun = useRef(true); // geri dönüşte sayfa sıfırlanmasın
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
     setVisibleCount(PAGE_SIZE);
   }, [deferredQuery, activeMoods, activeSeason]);
 

@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useSearchParams } from "react-router-dom";
 import styles from "./Episodes.module.css";
+import useKept from "../../lib/useKept.js";
 import SearchInput from "../../components/SearchInput/SearchInput.jsx";
 import MoodFilter from "../../components/MoodFilter/MoodFilter.jsx";
 import SeasonFilter from "../../components/SeasonFilter/SeasonFilter.jsx";
@@ -44,6 +45,11 @@ const L = {
     es: "Leer la sinopsis completa del capítulo",
     en: "Read the full synopsis of episode",
   },
+  failed: {
+    es: "Esta temporada no se ha podido cargar. Comprueba tu conexión.",
+    en: "This season could not be loaded. Check your connection.",
+  },
+  retry: { es: "Reintentar", en: "Try again" },
   pagerAria: { es: "Paginación de capítulos", en: "Episode pagination" },
   empty: {
     es: "Ningún capítulo coincide en esta temporada. Ajusta la búsqueda, las temáticas o cambia de volumen.",
@@ -82,20 +88,22 @@ const GAPS = episodeGaps.map((gap) => {
 
 export default function Episodes() {
   const { lang, t } = useLang();
-  const [activeSeason, setActiveSeason] = useState(1);
+  const [activeSeason, setActiveSeason] = useKept("guide-season", 1);
   const [, setArrived] = useState(null); // sezon inince yeniden çizdirir
   const [loadError, setLoadError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const episodes = loaded[activeSeason]; // inene kadar undefined
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKept("guide-query", "");
   const deferredQuery = useDeferredValue(query); // keeps typing responsive as the guide grows
-  const [activeMoods, setActiveMoods] = useState(new Set());
-  const [expandedId, setExpandedId] = useState(null);
-  const [page, setPage] = useState(1);
+  const [activeMoods, setActiveMoods] = useKept("guide-moods", new Set());
+  const [expandedId, setExpandedId] = useKept("guide-open", null);
+  const [page, setPage] = useKept("guide-page", 1);
   const [searchParams, setSearchParams] = useSearchParams();
-  const skipPageReset = useRef(false); // deep-link sets its own page
+  const skipPageReset = useRef(true); // ilk açılış ve doğrudan bağlantı kendi sayfasını biliyor
   const scrollTarget = useRef(null); // episode number to scroll to after paging
 
   useEffect(() => {
+    setLoadError(null);
     if (loaded[activeSeason]) return;
     let current = true;
     loadSeason(activeSeason).then(
@@ -105,7 +113,7 @@ export default function Episodes() {
     return () => {
       current = false;
     };
-  }, [activeSeason]);
+  }, [activeSeason, attempt]);
 
   // Any change of season, search, or moods starts again at the first folio —
   // unless a deep link just set the season/page on purpose.
@@ -180,8 +188,6 @@ export default function Episodes() {
     }
   }, [episodes, currentPage, expandedId]);
 
-  if (loadError) throw loadError; // ErrorBoundary gösteriyor
-
   return (
     <div
       className="page"
@@ -210,7 +216,7 @@ export default function Episodes() {
             ? `${filtered.length} ${
                 filtered.length === 1 ? t(L.episode) : t(L.episodes)
               }`
-            : "…"
+            : loadError ? "" : "…"
         }
       >
         <SeasonFilter
@@ -222,8 +228,8 @@ export default function Episodes() {
 
       <ul
         className={styles.list}
-        aria-busy={!episodes}
-        style={episodes ? undefined : { minHeight: "100vh" }}
+        aria-busy={!episodes && !loadError}
+        style={episodes || loadError ? undefined : { minHeight: "100vh" }}
       >
         {paged.map((ep) => {
           const expanded = expandedId === ep.number;
@@ -290,6 +296,21 @@ export default function Episodes() {
           );
         })}
       </ul>
+
+      {loadError && !episodes && (
+        <div className={styles.failed} role="alert">
+          <p className="empty-note">{t(L.failed)}</p>
+          <button
+            className="pill-button"
+            onClick={() =>
+              /* Site bu arada güncellendiyse dosya artık yok, yenilemek gerek */
+              loadError.gone ? window.location.reload() : setAttempt((n) => n + 1)
+            }
+          >
+            {t(L.retry)}
+          </button>
+        </div>
+      )}
 
       <Pager
         currentPage={currentPage}

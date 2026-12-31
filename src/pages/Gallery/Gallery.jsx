@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./Gallery.module.css";
+import useKept from "../../lib/useKept.js";
 import SeasonFilter from "../../components/SeasonFilter/SeasonFilter.jsx";
 import Modal from "../../components/Modal/Modal.jsx";
 import PhotoNav from "../../components/PhotoNav/PhotoNav.jsx";
@@ -32,8 +33,8 @@ const SEASONS = galleries.map((g) => g.season);
 export default function Gallery() {
   const { t } = useLang();
 
-  const [activeSeason, setActiveSeason] = useState(SEASONS[0] ?? null);
-  const [page, setPage] = useState(1);
+  const [activeSeason, setActiveSeason] = useKept("gallery-season", SEASONS[0] ?? null);
+  const [page, setPage] = useKept("gallery-page", 1);
   const topRef = useRef(null);
 
   const photos = useMemo(
