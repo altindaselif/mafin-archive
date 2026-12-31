@@ -51,11 +51,9 @@ const L = {
   },
   quoteLabel: { es: "Cita del día", en: "Quote of the Day" },
   onThisDay: { es: "Tal día como hoy", en: "On This Day" },
-  aired: { es: "Se emitió el capítulo", en: "Episode" },
-  airedSuffix: { es: "", en: " aired" },
-  yearAgo: { es: "año", en: "year ago" },
-  yearsAgoWord: { es: "años", en: "years ago" },
-  agoPrefix: { es: "Hace", en: "" },
+  aired: { es: "Se emitió el capítulo {n}", en: "Episode {n} aired" },
+  yearAgo: { es: "Hace {n} año: ", en: "{n} year ago: " },
+  yearsAgo: { es: "Hace {n} años: ", en: "{n} years ago: " },
   neutral: {
     es: "El archivo sigue abierto. Vuelve mañana para otro recuerdo de su historia.",
     en: "The archive remains open. Come back tomorrow for another memory of their story.",
@@ -63,12 +61,8 @@ const L = {
   explore: { es: "Explorar el archivo", en: "Explore the archive" },
 };
 
-/* "Hace 2 años" / "2 years ago" — the two languages build the phrase in
- * different orders, so it lives in one helper instead of the JSX. */
 const agoPhrase = (years, t) =>
-  years
-    ? `${t(L.agoPrefix)} ${years} ${years === 1 ? t(L.yearAgo) : t(L.yearsAgoWord)}: `.trimStart()
-    : "";
+  years ? t(years === 1 ? L.yearAgo : L.yearsAgo).replace("{n}", years) : "";
 
 export default function Home() {
   const { t } = useLang();
@@ -118,7 +112,7 @@ export default function Home() {
 
   // Language-dependent strings resolve at render time, not inside the memo
   const todayText = todayLine
-    ? `${t(L.aired)} ${todayLine.aired.number}${t(L.airedSuffix)}`
+    ? t(L.aired).replace("{n}", todayLine.aired.number)
     : null;
 
   return (
