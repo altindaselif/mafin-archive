@@ -319,6 +319,9 @@
   max-width: 26ch;
   font-size: 0.85rem;
   line-height: 1.55;
+  /* Hep iki satırlık yer: tek satırlık açıklamada kart ortalanınca ikon ve
+     başlık yanındakilerden aşağıda kalıyordu. */
+  min-height: 3.1em;
   color: var(--color-text-muted);
 }
 
@@ -394,6 +397,7 @@
      Açıklama metinleri değişirse bu üç sayı yeniden ölçülmeli. */
   .tileDesc {
     max-width: none;
+    min-height: 0;
     font-size: 0.8rem;
   }
 }
