@@ -64,7 +64,7 @@ collections:
     folder: src/data/episodes
     extension: json
     format: json
-    identifier_field: number
+    identifier_field: title.en
     summary: "Episode {{fields.number}} — {{fields.title.en}}"
     sortable_fields: [number, airDate]
     create: true
@@ -134,7 +134,7 @@ collections:
     folder: src/data/quotes
     extension: json
     format: json
-    identifier_field: episode
+    identifier_field: text.en
     summary: "Episode {{fields.episode}} — {{fields.speaker}}"
     sortable_fields:
       fields: [episode]
@@ -165,7 +165,7 @@ collections:
     folder: src/data/timeline
     extension: json
     format: json
-    identifier_field: episode
+    identifier_field: title.en
     summary: "Episode {{fields.episode}} — {{fields.title.en}}"
     sortable_fields: [episode]
     create: true

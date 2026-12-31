@@ -25,5 +25,46 @@
       CMS.registerStringTransformation("alma", alma);
       CMS.registerStringTransformation("press_tab", (people) => order[alma(people)] ?? people);
     </script>
+    <!-- Açılan kaydın başlığı listedeki satırla aynı. Panel orada tek bir alanı
+         gösterebiliyor; satırın yazısı tıklanınca saklanıp yerine konuyor.
+         Listeden geçmeden açılan kayıtta panelin kendi başlığı kalıyor. -->
+    <style>
+      [data-entry-title] h2.selectable-text bdi + bdi {
+        display: none;
+      }
+      [data-entry-title] h2.selectable-text .truncated-text:has(bdi + bdi)::after {
+        content: var(--entry-title);
+      }
+    </style>
+    <script>
+      const root = document.documentElement;
+      let clicked = null;
+
+      const rememberRow = (event) => {
+        const row = event.target.closest?.("[role=row]");
+        clicked = row?.querySelector(".title bdi")?.textContent.trim() || null;
+        // Basın başlıkları çok uzun: röportajın adı yerine yayının adı.
+        if (clicked && location.hash === "#/collections/press") {
+          clicked = `${clicked.split(" — ")[0]} — ${row.getAttribute("aria-label")}`;
+        }
+      };
+
+      const showTitle = () => {
+        const { hash } = location;
+        const isEntry = /^#\/collections\/[^/]+\/entries\/./.test(hash);
+
+        if (isEntry && clicked) sessionStorage.setItem(hash, clicked);
+        clicked = null;
+
+        const title = isEntry && sessionStorage.getItem(hash);
+        root.toggleAttribute("data-entry-title", Boolean(title));
+        root.style.setProperty("--entry-title", JSON.stringify(title || ""));
+      };
+
+      addEventListener("click", rememberRow, true);
+      addEventListener("keydown", rememberRow, true);
+      addEventListener("hashchange", showTitle);
+      showTitle();
+    </script>
   </body>
 </html>
