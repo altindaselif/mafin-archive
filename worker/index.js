@@ -110,9 +110,16 @@ export default {
     if (url.pathname === "/api/visit") return countVisit(request, env);
     if (url.pathname === "/api/countries") return listCountries(env);
 
-    /* Geri kalanı statik varlık katmanına: dosya varsa onu, yoksa
-       index.html'i döner (wrangler.jsonc'deki single-page-application
-       ayarı). React Router gerisini hallediyor. */
-    return env.ASSETS.fetch(request);
+    // Uzantılı adres olmayan bir dosyadır. Yayın sırasında yeni sürümün
+    // dosyası henüz gelmemiş olabilir, o yüzden cevap saklanmasın.
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) {
+      return new Response("Not found", {
+        status: 404,
+        headers: { "cache-control": "no-store" },
+      });
+    }
+
+    // Kalanlar sayfa adresi (/guide, /videos…), gerisi React Router'da
+    return env.ASSETS.fetch(new Request(new URL("/", url), request));
   },
 };

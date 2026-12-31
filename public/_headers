@@ -18,7 +18,7 @@
 # Vite bu dosyaların adına içerik parmak izi basıyor (index-Dr4navzR.js).
 # İçerik değişirse dosya ADI değişir, yani bu dosyalar asla değişmez —
 # sonsuza kadar önbelleğe alınabilir, hiç sorulmasına gerek yok.
-/assets/*
+/static/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Resimlerin adında parmak izi yok, ama içerikleri de neredeyse hiç

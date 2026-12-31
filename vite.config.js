@@ -6,6 +6,8 @@ export default defineConfig({
   // Vite 8'in varsayılanı 2023 öncesi telefonları bırakıyor: @media kurallarını
   // onların anlamadığı biçimde yazıyor ve mobil görünüm bozuluyor.
   build: {
+    // "assets" idi. O adreste bozuk kopya saklamış tarayıcılar olduğu için değişti.
+    assetsDir: "static",
     target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
   },
   // Fotoğraf ve videolar R2'de; yerelde de yayındaki siteden gelsin.

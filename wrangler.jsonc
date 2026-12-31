@@ -19,13 +19,11 @@
     // Worker'ın statik dosyalara erişimi: env.ASSETS.fetch(request)
     "binding": "ASSETS",
 
-    // Tek sayfa uygulaması: /guide, /videos gibi adresler diskte dosya
-    // olarak yok, hepsini React Router çözüyor. Bu ayar bilinmeyen yolları
-    // index.html'e yönlendiriyor.
-    //
-    // Not: 404 sayfamız React tarafında (<Route path="*">), yani gerçekten
-    // olmayan bir adres yine bizim künyemizi gösteriyor.
-    "not_found_handling": "single-page-application"
+    // Diskte olmayan adresler Worker'a düşüyor: sayfa adresine index.html,
+    // olmayan dosyaya 404 veriyor. "single-page-application" YAPMA: yayın
+    // sırasında eksik .js yerine index.html dönüyor ve tarayıcı onu bir yıl
+    // saklıyordu, sayfa yenileyince de düzelmiyordu.
+    "not_found_handling": "none"
   },
 
   // R2 kovaları doğrudan bağlanıyor: medya artık pub-*.r2.dev üzerinden
