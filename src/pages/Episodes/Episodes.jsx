@@ -38,7 +38,7 @@ const L = {
     es: "Cada capítulo de la historia Mafin, resumido. Busca, o filtra por temática para encontrar los momentos que te apetece revivir.",
     en: "Every chapter of the Mafin story, summarized. Search, or filter by mood to find the moments you feel like reliving.",
   },
-  searchPlaceholder: { es: "Buscar capítulos…", en: "Search episodes…" },
+  searchPlaceholder: { es: "Busca por texto o número…", en: "Search by text or number…" },
   episode: { es: "capítulo", en: "episode" },
   episodes: { es: "capítulos", en: "episodes" },
   readAria: {
@@ -55,6 +55,16 @@ const L = {
     es: "Ningún capítulo coincide en esta temporada. Ajusta la búsqueda, las temáticas o cambia de volumen.",
     en: "No episode matches in this season. Adjust the search, the moods, or switch volumes.",
   },
+  notHere: {
+    es: (n) => `El capítulo ${n} no está en el archivo.`,
+    en: (n) => `Episode ${n} is not in the archive.`,
+  },
+};
+
+/* "544", "05", "ep 544", "capítulo 544": bölüm numarası aranıyor */
+const numberIn = (query) => {
+  const m = query.trim().match(/^(?:#|ep\.?|episode|episodio|cap\.?|cap[ií]tulo)?\s*(\d{1,3})$/i);
+  return m ? Number(m[1]) : null;
 };
 
 /* Tarih rozeti: büyük gün numarası, altında kısaltılmış ay + yıl.
@@ -147,16 +157,34 @@ export default function Episodes() {
   const toggleMood = (mood) =>
     setActiveMoods((prev) => toggleMoodIn(prev, mood));
 
+  // Numara yazılınca bölüm hangi sezondaysa oraya geçiyor
+  const search = (value) => {
+    setQuery(value);
+    const number = numberIn(value);
+    if (number === null || !episodeNumbers.includes(number)) return;
+    setActiveSeason(seasonOf(number));
+    if (activeMoods.size) setActiveMoods(new Set());
+  };
+
+  const changeSeason = (season) => {
+    if (numberIn(query) !== null) setQuery("");
+    setActiveSeason(season);
+  };
+
+  const wanted = numberIn(deferredQuery);
+
   /* Guía açıklamalarda da arıyor — Vídeos'tan tek farkı bu. */
   const filtered = useMemo(
     () =>
-      filterCollection(episodes ?? [], {
+      wanted !== null
+        ? (episodes ?? []).filter((ep) => ep.number === wanted)
+        : filterCollection(episodes ?? [], {
         query: deferredQuery,
         moods: activeMoods,
         season: activeSeason,
         searchText: (ep) => `${ep.number} ${t(ep.title)} ${t(ep.description)}`,
       }),
-    [episodes, deferredQuery, activeMoods, activeSeason, t],
+    [episodes, deferredQuery, wanted, activeMoods, activeSeason, t],
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -199,7 +227,7 @@ export default function Episodes() {
       <div className={styles.controls}>
         <SearchInput
           value={query}
-          onChange={setQuery}
+          onChange={search}
           placeholder={t(L.searchPlaceholder)}
         />
         <MoodFilter
@@ -222,7 +250,7 @@ export default function Episodes() {
         <SeasonFilter
           seasons={SEASONS}
           activeSeason={activeSeason}
-          onSeasonChange={setActiveSeason}
+          onSeasonChange={changeSeason}
         />
       </ListToolbar>
 
@@ -319,7 +347,11 @@ export default function Episodes() {
         label={t(L.pagerAria)}
       />
 
-      {episodes && filtered.length === 0 && <p className="empty-note">{t(L.empty)}</p>}
+      {episodes && filtered.length === 0 && (
+        <p className="empty-note">
+          {wanted !== null && !episodeNumbers.includes(wanted) ? t(L.notHere)(wanted) : t(L.empty)}
+        </p>
+      )}
     </div>
   );
 }
